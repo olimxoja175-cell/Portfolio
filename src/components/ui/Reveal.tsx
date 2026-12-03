@@ -1,43 +1,27 @@
 "use client";
 
-import { useRef, type ElementType } from "react";
-import { gsap, useGSAP } from "@/lib/gsap";
+import { motion, type HTMLMotionProps } from "framer-motion";
 
-type Props = {
-  children: React.ReactNode;
-  as?: ElementType;
-  className?: string;
+export const EASE = [0.16, 1, 0.3, 1] as const;
+
+type RevealProps = HTMLMotionProps<"div"> & {
+  /** Seconds to wait after the element scrolls into view. */
   delay?: number;
-  /** Animate each direct child in turn instead of the block as a whole. */
-  stagger?: number;
+  /** How far (px) the element travels up while fading in. */
   y?: number;
 };
 
-/** Fades and lifts content into place the first time it scrolls into view. */
-export default function Reveal({ children, as: Tag = "div", className, delay = 0, stagger, y = 36 }: Props) {
-  const ref = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const node = ref.current;
-      if (!node) return;
-      const targets = stagger ? Array.from(node.children) : node;
-      gsap.from(targets, {
-        y,
-        opacity: 0,
-        duration: 1.1,
-        ease: "expo.out",
-        delay,
-        stagger: stagger ?? 0,
-        scrollTrigger: { trigger: node, start: "top 88%", once: true },
-      });
-    },
-    { scope: ref },
-  );
-
+/** Fades and lifts its content in the first time it scrolls into view. */
+export default function Reveal({ delay = 0, y = 24, children, ...rest }: RevealProps) {
   return (
-    <Tag ref={ref} className={className}>
+    <motion.div
+      initial={{ opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "0px 0px -12% 0px" }}
+      transition={{ duration: 0.8, ease: EASE, delay }}
+      {...rest}
+    >
       {children}
-    </Tag>
+    </motion.div>
   );
 }

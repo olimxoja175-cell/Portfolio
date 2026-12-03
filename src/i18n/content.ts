@@ -21,13 +21,11 @@ export function buildContent(source: SiteData<L>, locale: Locale): Content {
     locale,
     fullName: [data.profile.firstName, data.profile.lastName].filter(Boolean).join(" "),
     nav: [
-      { label: text.nav.about, href: "/#about" },
-      { label: text.nav.skills, href: "/#skills" },
-      { label: text.nav.experience, href: "/#experience" },
-      { label: text.nav.work, href: "/#work" },
-      { label: text.nav.education, href: "/#education" },
-      ...(data.achievements.length ? [{ label: text.nav.achievements, href: "/#achievements" }] : []),
-      { label: text.nav.contact, href: "/#contact" },
+      { label: text.nav.about, href: "#about" },
+      { label: text.nav.skills, href: "#skills" },
+      { label: text.nav.projects, href: "#projects" },
+      { label: text.nav.experience, href: "#experience" },
+      { label: text.nav.contact, href: "#contact" },
     ],
   };
 }

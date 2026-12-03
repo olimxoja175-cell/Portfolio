@@ -1,202 +1,124 @@
 "use client";
 
-import { useRef, useState } from "react";
-import Image from "next/image";
-import { ArrowUp, ArrowUpRight, Check, Copy, Download } from "lucide-react";
-import { gsap, useGSAP, DESKTOP_MOTION } from "@/lib/gsap";
-import { scrollToTarget } from "@/lib/lenis";
-import ContactForm from "@/components/ContactForm";
+import { useState } from "react";
+import { ArrowUpRight, Check, Copy, Download, Mail, Phone } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
-import LocalTime, { CurrentYear } from "@/components/ui/LocalTime";
-import Magnetic from "@/components/ui/Magnetic";
+import ContactForm from "@/components/ContactForm";
+import Accent from "@/components/ui/Accent";
+import { buttonClass, ButtonIcon, ExternalLink } from "@/components/ui/Button";
+import { GithubIcon, LinkedinIcon, TelegramIcon } from "@/components/ui/icons";
 import Reveal from "@/components/ui/Reveal";
-import SampleTag from "@/components/ui/SampleTag";
-import TextReveal from "@/components/ui/TextReveal";
 
-export default function Contact() {
-  const { contact, fullName, profile, ui } = useContent();
-  const links = [
-    ...(contact.telegram ? [{ name: "Telegram", ...contact.telegram }] : []),
-    ...(contact.github ? [{ name: "GitHub", ...contact.github }] : []),
-    ...(contact.linkedin ? [{ name: "LinkedIn", ...contact.linkedin }] : []),
-  ];
-  const root = useRef<HTMLElement>(null);
+/** Every way to reach the developer, as rows of links. Empty ones are left out. */
+export function useContactLinks() {
+  const { contact, ui } = useContent();
+  return [
+    { label: ui.contact.email, value: contact.email, href: `mailto:${contact.email}`, icon: <Mail size={18} aria-hidden="true" /> },
+    contact.telegram && { label: "Telegram", value: contact.telegram.label, href: contact.telegram.href, icon: <TelegramIcon size={17} /> },
+    contact.github && { label: "GitHub", value: contact.github.label, href: contact.github.href, icon: <GithubIcon size={17} /> },
+    contact.linkedin && { label: "LinkedIn", value: contact.linkedin.label, href: contact.linkedin.href, icon: <LinkedinIcon size={16} /> },
+    contact.phone && { label: ui.contact.phone, value: contact.phone.label, href: contact.phone.href, icon: <Phone size={17} aria-hidden="true" /> },
+  ].filter((item): item is { label: string; value: string; href: string; icon: React.ReactElement } => !!item && !!item.value);
+}
+
+function CopyEmail() {
+  const { contact, ui } = useContent();
   const [copied, setCopied] = useState(false);
-
-  /* The closing panel rises over the page with a slight counter-movement inside. */
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add(DESKTOP_MOTION, () => {
-        gsap.from(".contact-inner", {
-          y: -160,
-          ease: "none",
-          scrollTrigger: { trigger: root.current, start: "top bottom", end: "top top", scrub: true },
-        });
-        gsap.fromTo(
-          ".contact-cta",
-          { x: 90 },
-          { x: -40, ease: "none", scrollTrigger: { trigger: root.current, start: "top bottom", end: "bottom bottom", scrub: true } },
-        );
-      });
-    },
-    { scope: root },
-  );
-
-  const copyEmail = async () => {
+  const copy = async () => {
     try {
       await navigator.clipboard.writeText(contact.email);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      window.location.href = `mailto:${contact.email}`;
+      // Clipboard blocked: the email link next to it still works.
     }
   };
+  return (
+    <button
+      type="button"
+      onClick={copy}
+      className="relative z-10 grid h-9 w-9 shrink-0 place-items-center rounded-full border border-line-strong text-muted transition-colors hover:border-fg hover:text-fg"
+    >
+      {copied ? <Check size={15} aria-hidden="true" className="text-accent-ink" /> : <Copy size={15} aria-hidden="true" />}
+      <span className="sr-only" aria-live="polite">
+        {copied ? ui.contact.copied : ui.contact.copy}
+      </span>
+    </button>
+  );
+}
+
+export default function Contact() {
+  const { contact, profile, ui } = useContent();
+  const links = useContactLinks();
 
   return (
-    <section ref={root} id="contact" className="relative overflow-hidden inverse bg-bg text-fg">
-      <div className="contact-inner wrap pt-[calc(16vh+6rem)] md:pt-[calc(16vh+9rem)]">
-        <div className="label mb-10 flex items-center gap-3 text-muted">
-          <span className="h-px w-8 bg-muted" aria-hidden="true" />
-          {ui.contact.label}
-          <SampleTag show={contact.sample} className="ml-2" />
-        </div>
+    <section id="contact" aria-labelledby="contact-title" className="section relative isolate overflow-hidden">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_60%_50%_at_20%_20%,black,transparent)]" />
+        <div className="absolute -top-40 -left-40 h-[34rem] w-[34rem] rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]" />
+      </div>
 
-        <div className="flex items-start gap-5 md:gap-8">
-          <span className="relative mt-[0.12em] grid h-[clamp(3.25rem,7.5vw,7.5rem)] w-[clamp(3.25rem,7.5vw,7.5rem)] shrink-0 place-items-center overflow-hidden rounded-full bg-surface-2">
-            {profile.portrait ? (
-              <Image
-                src={profile.portrait}
-                alt=""
-                fill
-                sizes="8rem"
-                unoptimized={profile.portrait.includes("/media/")}
-                className="origin-[50%_30%] scale-[1.9] object-cover object-top"
-              />
-            ) : (
-              <span className="keep-latin font-display text-[clamp(1.5rem,3.4vw,3.5rem)] font-medium" aria-hidden="true">
-                {profile.firstName.charAt(0)}
-              </span>
-            )}
-          </span>
-          <TextReveal
-            as="h2"
-            text={contact.heading}
-            className="max-w-[15ch] font-display text-[clamp(2.5rem,8vw,8.5rem)] leading-[0.98] font-medium tracking-[-0.045em]"
-          />
-        </div>
+      <div className="wrap">
+        <Reveal>
+          <p className="eyebrow mb-5 flex items-center gap-3">
+            <span className="text-accent-ink">05</span>
+            <span className="h-px w-8 bg-line-strong" aria-hidden="true" />
+            {ui.contact.label}
+          </p>
+          <h2 id="contact-title" className="max-w-[16ch] text-[clamp(2.6rem,7vw,6rem)] leading-[0.98] font-semibold tracking-[-0.055em] text-balance">
+            <Accent text={contact.heading} />
+          </h2>
+          <p className="mt-7 max-w-[48ch] text-lg text-pretty text-muted">{contact.message}</p>
+        </Reveal>
 
-        {/* The rule with the round button riding on it */}
-        <div className="relative mt-20 border-t border-line md:mt-28">
-          <div className="contact-cta absolute top-0 right-[6%] -translate-y-1/2 md:right-[14%]">
-            <Magnetic strength={0.45}>
-              <a
-                href="#contact-form"
-                onClick={(e) => {
-                  e.preventDefault();
-                  scrollToTarget("#contact-form");
-                }}
-                className="fill-btn fill-fg grid h-32 w-32 place-items-center rounded-full bg-accent text-center text-bg md:h-44 md:w-44"
-              >
-                <span className="px-4 text-[1.0625rem] leading-tight">{ui.hero.contact}</span>
-              </a>
-            </Magnetic>
-          </div>
-        </div>
-
-        <ul className="mt-24 flex flex-col gap-4 md:mt-20 md:flex-row md:flex-wrap">
-          <li>
-            <Magnetic strength={0.25} className="max-md:block">
-              <a href={`mailto:${contact.email}`} className="fill-btn block rounded-full border border-line px-9 py-6 text-center text-[1.0625rem]">
-                {contact.email}
-              </a>
-            </Magnetic>
-          </li>
-          {contact.phone && (
-            <li>
-              <Magnetic strength={0.25} className="max-md:block">
-                <a href={contact.phone.href} className="fill-btn block rounded-full border border-line px-9 py-6 text-center text-[1.0625rem]">
-                  {contact.phone.label}
-                </a>
-              </Magnetic>
-            </li>
-          )}
-        </ul>
-
-        <div id="contact-form" className="mt-24 grid scroll-mt-28 gap-16 md:mt-36 lg:grid-cols-12 lg:gap-10">
+        <div className="mt-16 grid gap-12 lg:grid-cols-12 lg:gap-10">
           <Reveal className="lg:col-span-5">
-            <p className="max-w-[44ch] text-xl leading-snug text-fg/85">{contact.message}</p>
-
-            <div className="mt-10">
-              <p className="label mb-3 text-muted">{ui.contact.email}</p>
-              <div className="flex flex-wrap items-center gap-4">
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="link-line font-display text-[clamp(1.5rem,3vw,2.5rem)] leading-tight font-medium tracking-tight break-all"
-                >
-                  {contact.email}
-                </a>
-                <button
-                  type="button"
-                  onClick={copyEmail}
-                  className="label inline-flex items-center gap-2 rounded-full border border-line px-3.5 py-2 transition-colors duration-300 hover:border-accent hover:text-accent"
-                >
-                  {copied ? <Check size={13} aria-hidden="true" /> : <Copy size={13} aria-hidden="true" />}
-                  <span aria-live="polite">{copied ? ui.contact.copied : ui.contact.copy}</span>
-                </button>
-              </div>
-            </div>
-
-            <ul className="mt-10 border-t border-line">
-              {links.map((link) => (
-                <li key={link.name} className="border-b border-line">
-                  <a
-                    href={link.href}
-                    {...(link.href.startsWith("tel:") ? {} : { target: "_blank", rel: "noreferrer" })}
-                    className="group flex items-center justify-between gap-6 py-4">
-                    <span className="label w-24 text-muted">{link.name}</span>
-                    <span className="flex-1 text-lg transition-transform duration-500 ease-(--ease-out-expo) group-hover:translate-x-2">
-                      {link.label}
+            <ul className="divide-y divide-line border-y border-line">
+              {links.map((link) => {
+                const external = link.href.startsWith("http");
+                const Anchor = external ? ExternalLink : "a";
+                return (
+                  <li key={link.label} className="group relative flex items-center gap-4 py-4">
+                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-bg-2 text-muted transition-colors duration-300 group-hover:bg-accent group-hover:text-on-accent">
+                      {link.icon}
                     </span>
-                    <ArrowUpRight
-                      size={18}
-                      aria-hidden="true"
-                      className="text-muted transition-[transform,color] duration-500 ease-(--ease-out-expo) group-hover:rotate-45 group-hover:text-accent"
-                    />
-                  </a>
-                </li>
-              ))}
+                    <div className="min-w-0 flex-1">
+                      <p className="eyebrow text-[0.66rem]">{link.label}</p>
+                      <Anchor href={link.href} className="block truncate font-medium after:absolute after:inset-0">
+                        {link.value}
+                      </Anchor>
+                    </div>
+                    {link.href.startsWith("mailto:") ? (
+                      <CopyEmail />
+                    ) : (
+                      <ArrowUpRight
+                        size={18}
+                        aria-hidden="true"
+                        className="shrink-0 text-muted transition-[color,transform] duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-fg"
+                      />
+                    )}
+                  </li>
+                );
+              })}
             </ul>
+
+            {profile.cv && (
+              <a href={profile.cv} download className={buttonClass("ghost", "mt-8")}>
+                <ButtonIcon direction="down">
+                  <Download size={16} aria-hidden="true" />
+                </ButtonIcon>
+                {ui.contact.resume}
+              </a>
+            )}
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-6 lg:col-start-7">
-            <ContactForm />
+            <div className="card rounded-2xl p-6 sm:p-9">
+              <h3 className="mb-7 text-xl font-semibold tracking-[-0.03em]">{ui.contact.formTitle}</h3>
+              <ContactForm />
+            </div>
           </Reveal>
         </div>
-
-        <footer className="mt-24 flex flex-col gap-6 border-t border-line py-8 md:mt-36 md:flex-row md:items-center md:justify-between">
-          <p className="label text-muted">
-            © <CurrentYear /> {fullName} · {profile.location} · <LocalTime />
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            <a
-              href={profile.cv}
-              download
-              className="label inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 transition-colors duration-300 hover:bg-fg hover:text-bg"
-            >
-              {ui.contact.downloadResume} <Download size={13} aria-hidden="true" />
-            </a>
-            <Magnetic strength={0.3}>
-              <button
-                type="button"
-                onClick={() => scrollToTarget(0)}
-                className="label inline-flex items-center gap-2 rounded-full border border-line px-4 py-2.5 transition-colors duration-300 hover:bg-fg hover:text-bg"
-              >
-                {ui.contact.backToTop} <ArrowUp size={13} aria-hidden="true" />
-              </button>
-            </Magnetic>
-          </div>
-        </footer>
       </div>
     </section>
   );

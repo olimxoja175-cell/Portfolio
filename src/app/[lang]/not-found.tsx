@@ -1,31 +1,28 @@
 "use client";
 
+import Link from "next/link";
+import { ArrowLeft } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
-import { splitAccent } from "@/components/ui/TextReveal";
-import TransitionLink from "@/components/ui/TransitionLink";
+import Accent from "@/components/ui/Accent";
+import { buttonClass, ButtonIcon } from "@/components/ui/Button";
 
 export default function NotFound() {
-  const { ui } = useContent();
+  const { ui, locale } = useContent();
 
   return (
     <section className="wrap flex min-h-svh flex-col justify-center py-32">
-      <p className="label mb-6 text-accent">{ui.notFound.label}</p>
-      <h1 className="max-w-[14ch] font-display text-[clamp(3rem,10vw,10rem)] leading-[0.9] font-semibold tracking-[-0.05em]">
-        {splitAccent(ui.notFound.title).map((token, i) => (
-          <span key={i} className={token.accent ? "accent" : ""}>
-            {token.word}{" "}
-          </span>
-        ))}
+      <p className="eyebrow mb-6 text-accent-ink">{ui.notFound.label}</p>
+      <h1 className="max-w-[14ch] text-[clamp(3rem,9vw,7.5rem)] leading-[0.95] font-semibold tracking-[-0.055em]">
+        <Accent text={ui.notFound.title} />
       </h1>
-      <p className="mt-8 max-w-[44ch] text-xl text-muted">{ui.notFound.text}</p>
+      <p className="mt-8 max-w-[44ch] text-lg text-muted">{ui.notFound.text}</p>
       <div className="mt-10">
-        <TransitionLink
-          href="/"
-          label={ui.home}
-          className="inline-flex rounded-full bg-fg px-7 py-3.5 font-medium text-bg transition-colors duration-300 hover:bg-accent"
-        >
+        <Link href={`/${locale}`} className={buttonClass("primary")}>
+          <ButtonIcon direction="right">
+            <ArrowLeft size={17} aria-hidden="true" />
+          </ButtonIcon>
           {ui.notFound.back}
-        </TransitionLink>
+        </Link>
       </div>
     </section>
   );

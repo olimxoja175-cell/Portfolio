@@ -1,217 +1,162 @@
 "use client";
 
-import { useRef } from "react";
-import Image from "next/image";
-import { ArrowDownRight, Globe } from "lucide-react";
-import { gsap, ScrollTrigger, useGSAP, DESKTOP_MOTION, prefersReducedMotion } from "@/lib/gsap";
-import { useShell } from "@/components/AppShell";
-import HeroField from "@/components/HeroField";
+import { useEffect, useState } from "react";
+import Link from "next/link";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
+import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
-import Magnetic from "@/components/ui/Magnetic";
-import Reveal from "@/components/ui/Reveal";
-import TransitionLink from "@/components/ui/TransitionLink";
+import { splitAccent } from "@/components/ui/Accent";
+import { buttonClass, ButtonIcon } from "@/components/ui/Button";
+import { EASE } from "@/components/ui/Reveal";
+
+/** Time in the developer's own time zone, ticking each minute. Empty until mounted. */
+function useLocalTime(timeZone: string) {
+  const [time, setTime] = useState("");
+  useEffect(() => {
+    const format = () =>
+      setTime(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone, timeZoneName: "shortOffset" }).format(new Date()));
+    format();
+    const timer = window.setInterval(format, 15_000);
+    return () => window.clearInterval(timer);
+  }, [timeZone]);
+  return time;
+}
+
+const rise = (delay: number) => ({
+  initial: { opacity: 0, y: 18 },
+  animate: { opacity: 1, y: 0 },
+  transition: { duration: 0.9, ease: EASE, delay },
+});
 
 export default function Hero() {
-  const { ready } = useShell();
-  const { fullName, profile, ui } = useContent();
-  const root = useRef<HTMLDivElement>(null);
-  const started = useRef(false);
-  const photo = Boolean(profile.portrait);
+  const { profile, experience, fullName, ui, locale } = useContent();
+  const time = useLocalTime(profile.timeZone);
+  const reduce = useReducedMotion();
+  const { scrollY } = useScroll();
+  const glowY = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 160]);
+  const fade = useTransform(scrollY, [0, 500], [1, reduce ? 1 : 0.35]);
 
-  // "Farg‘ona viloyati, O‘zbekiston" → two short lines in the location tag.
-  const [place, ...rest] = profile.location.split(",").map((part) => part.trim());
-  const titleWords = profile.title.split(" ");
-
-  /* Entrance, held back until the loading curtain starts to lift. */
-  useGSAP(
-    () => {
-      const fades = gsap.utils.toArray<HTMLElement>(".hero-fade");
-      if (!ready) {
-        gsap.set(fades, { opacity: 0, y: 40 });
-        gsap.set(".hero-bg", { scale: 1.12, opacity: 0 });
-        gsap.set(".hero-tag", { xPercent: -110 });
-        return;
-      }
-      if (started.current) return;
-      started.current = true;
-      gsap
-        .timeline({ delay: 0.2 })
-        .to(".hero-bg", { scale: 1, opacity: 1, duration: 1.8, ease: "expo.out" }, 0)
-        .to(".hero-tag", { xPercent: 0, duration: 1.3, ease: "expo.out" }, 0.25)
-        .to(fades, { opacity: 1, y: 0, duration: 1.2, ease: "expo.out", stagger: 0.1 }, 0.2);
-    },
-    { scope: root, dependencies: [ready] },
+  // Headline split into words, keeping which ones carry the accent.
+  const words = splitAccent(ui.hero.headline).flatMap((part) =>
+    part.text.split(/\s+/).filter(Boolean).map((word) => ({ word, accent: part.accent })),
   );
+  const current = experience[0];
 
-  /* The name drifts sideways forever and turns around with the scroll direction. */
-  useGSAP(
-    () => {
-      const track = root.current?.querySelector<HTMLElement>(".hero-track");
-      if (!track || prefersReducedMotion()) return;
-
-      let x = 0;
-      let direction = -1;
-      const tick = () => {
-        x += 0.035 * direction * gsap.ticker.deltaRatio();
-        if (x <= -50) x += 50;
-        if (x > 0) x -= 50;
-        gsap.set(track, { xPercent: x });
-      };
-      gsap.ticker.add(tick);
-
-      const turn = ScrollTrigger.create({
-        trigger: document.documentElement,
-        start: 0,
-        end: "max",
-        onUpdate: (self) => {
-          direction = self.direction === 1 ? -1 : 1;
-        },
-      });
-      // A little extra travel while the hero scrolls out.
-      gsap.to(".hero-marquee", {
-        x: -260,
-        ease: "none",
-        scrollTrigger: { trigger: ".hero", start: "top top", end: "bottom top", scrub: 0.4 },
-      });
-
-      const mm = gsap.matchMedia();
-      mm.add(DESKTOP_MOTION, () => {
-        const scrollTrigger = { trigger: ".hero", start: "top top", end: "bottom top", scrub: true };
-        gsap.to(".hero-bg-inner", { yPercent: 16, ease: "none", scrollTrigger });
-        gsap.to(".intro-button", {
-          y: -90,
-          ease: "none",
-          scrollTrigger: { trigger: ".intro", start: "top bottom", end: "bottom top", scrub: true },
-        });
-      });
-
-      return () => {
-        gsap.ticker.remove(tick);
-        turn.kill();
-      };
-    },
-    { scope: root },
-  );
-
-  const name = (
-    <span className="flex shrink-0 items-center">
-      {[0, 1].map((i) => (
-        <span key={i} className="flex items-center pr-[0.3em]">
-          {fullName}
-          <span className="pl-[0.3em]">—</span>
-        </span>
-      ))}
-    </span>
-  );
+  const meta = [
+    { label: ui.hero.location, value: profile.location },
+    { label: ui.hero.localTime, value: time || "—" },
+    ...(current ? [{ label: ui.hero.now, value: `${current.role} @ ${current.company}` }] : []),
+  ];
 
   return (
-    <div ref={root}>
-      <section
-        id="top"
-        className={`hero relative h-svh min-h-[34rem] overflow-hidden ${photo ? "bg-black text-white" : "bg-surface-2 text-fg"}`}
-      >
-        <h1 className="sr-only">
-          {fullName}, {profile.title}
-        </h1>
+    <section aria-labelledby="hero-title" className="relative isolate flex min-h-svh flex-col overflow-hidden pt-28 pb-10 md:pt-36">
+      {/* Background: faint grid, a slow lime glow, one thin orbit line */}
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10">
+        <div className="grid-bg absolute inset-0 [mask-image:radial-gradient(ellipse_70%_60%_at_60%_35%,black,transparent)]" />
+        <motion.div style={{ y: glowY }} className="absolute -top-40 right-[-10%] h-[38rem] w-[38rem] md:right-[5%]">
+          <motion.div
+            className="h-full w-full rounded-full bg-[radial-gradient(circle,var(--glow),transparent_65%)]"
+            animate={reduce ? undefined : { scale: [1, 1.12, 1], x: [0, -30, 0] }}
+            transition={{ duration: 14, repeat: Infinity, ease: "easeInOut" }}
+          />
+        </motion.div>
+        <motion.svg
+          viewBox="0 0 600 600"
+          className="absolute top-[12%] right-[-18rem] h-[42rem] w-[42rem] text-line-strong md:right-[-8rem]"
+          initial={{ opacity: 0, rotate: -20 }}
+          animate={{ opacity: 1, rotate: 0 }}
+          transition={{ duration: 2, ease: EASE, delay: 0.4 }}
+        >
+          <circle cx="300" cy="300" r="240" fill="none" stroke="currentColor" strokeWidth="1" />
+          <circle cx="300" cy="300" r="170" fill="none" stroke="currentColor" strokeWidth="1" strokeDasharray="2 8" />
+          <motion.g
+            style={{ originX: "300px", originY: "300px" }}
+            animate={reduce ? undefined : { rotate: 360 }}
+            transition={{ duration: 40, repeat: Infinity, ease: "linear" }}
+          >
+            <circle cx="540" cy="300" r="5" className="fill-accent" />
+          </motion.g>
+        </motion.svg>
+      </div>
 
-        <div className="hero-bg absolute inset-0">
-          <div className="hero-bg-inner absolute inset-0">
-            {photo ? (
-              <>
-                {/* A soft, blurred copy fills the screen; the sharp picture stands in the middle at full height. */}
-                <Image
-                  src={profile.portrait}
-                  alt=""
-                  fill
-                  priority
-                  sizes="100vw"
-                  unoptimized={profile.portrait.includes("/media/")}
-                  className="scale-110 object-cover object-top md:blur-2xl md:brightness-[0.55]"
-                />
-                <Image
-                  src={profile.portrait}
-                  alt=""
-                  fill
-                  priority
-                  sizes="(min-width: 768px) 70vw, 1px"
-                  unoptimized={profile.portrait.includes("/media/")}
-                  className="hidden object-contain object-bottom [mask-image:linear-gradient(to_right,transparent_24%,#000_38%,#000_62%,transparent_76%)] md:block"
-                />
-                <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/15 to-black/35" />
-              </>
-            ) : (
-              <HeroField />
-            )}
-          </div>
-        </div>
-
-        {/* Location tag, attached to the left edge */}
-        <div className={`hero-tag absolute left-0 md:top-[44%] ${photo ? "top-[57%]" : "top-[26%]"}`}>
-          <div className="inverse flex items-center gap-5 rounded-r-full bg-bg py-3 pr-3 pl-5 text-fg shadow-[0_20px_40px_-24px_rgb(0_0_0/0.6)] md:gap-8 md:py-4 md:pr-4 md:pl-10 xl:pl-16">
-            <p className="text-sm leading-snug md:text-[1.0625rem]">
-              <span className="block text-muted">{ui.hero.basedIn}</span>
-              <span className="block">{place}</span>
-              {rest.length > 0 && <span className="block">{rest.join(", ")}</span>}
-            </p>
-            <span className="grid h-12 w-12 place-items-center rounded-full bg-surface-2 md:h-[4.5rem] md:w-[4.5rem]" aria-hidden="true">
-              <Globe className="globe-spin h-6 w-6 md:h-8 md:w-8" strokeWidth={1.25} />
+      <motion.div style={{ opacity: fade }} className="wrap flex flex-1 flex-col">
+        <motion.div {...rise(0.15)} className="flex flex-wrap items-center gap-3">
+          <span className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-bg-2/60 py-1.5 pr-4 pl-3 text-[0.8rem] backdrop-blur">
+            <span className="relative flex h-2 w-2">
+              {profile.available && <span className="absolute inset-0 animate-ping rounded-full bg-accent opacity-70" />}
+              <span className={`relative h-2 w-2 rounded-full ${profile.available ? "bg-accent" : "bg-muted"}`} />
             </span>
-          </div>
-        </div>
+            {profile.available ? profile.availabilityText : ui.hero.unavailable}
+          </span>
+        </motion.div>
 
-        {/* Role, top right on large screens */}
-        <div className="hero-fade absolute right-5 bottom-[calc(clamp(5rem,19vw,19rem)+7.5rem)] text-right md:top-[36%] md:right-[9%] md:bottom-auto md:text-left xl:right-[12%]">
-          <ArrowDownRight className="mb-4 ml-auto h-6 w-6 md:mb-16 md:ml-0 md:h-7 md:w-7" strokeWidth={1.5} aria-hidden="true" />
-          <p className="text-[clamp(1.35rem,2.3vw,2.4rem)] leading-[1.25]">
-            {titleWords.map((w, i) => (
-              <span key={i} className="block">
-                {w}
+        <div className="mt-10 md:mt-14">
+          <motion.p {...rise(0.25)} className="eyebrow">
+            {ui.hero.hello} <span className="text-fg">{fullName}</span> — {profile.title}
+          </motion.p>
+
+          <h1
+            id="hero-title"
+            className="mt-6 max-w-[15ch] text-[clamp(2.9rem,8.4vw,7.4rem)] leading-[0.98] font-semibold tracking-[-0.055em] text-balance"
+          >
+            {words.map(({ word, accent }, i) => (
+              <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
+                <motion.span
+                  className={`inline-block ${accent ? "text-accent-ink" : ""}`}
+                  initial={{ y: "105%" }}
+                  animate={{ y: 0 }}
+                  transition={{ duration: 1, ease: EASE, delay: 0.35 + i * 0.06 }}
+                >
+                  {word}
+                </motion.span>
+                {i < words.length - 1 && " "}
               </span>
             ))}
-          </p>
+          </h1>
         </div>
 
-        {/* The name, running along the bottom */}
-        <div className="hero-fade absolute inset-x-0 bottom-[4vh] md:bottom-[2vh]" aria-hidden="true">
-          <div className="hero-marquee">
-            <div className="hero-track keep-latin flex w-max font-display text-[clamp(5rem,19vw,19rem)] leading-[1.1] font-medium tracking-[-0.04em] whitespace-nowrap will-change-transform">
-              {name}
-              {name}
+        <div className="mt-auto grid gap-10 pt-14 md:grid-cols-12 md:items-end md:gap-8">
+          <motion.div {...rise(0.8)} className="md:col-span-6">
+            <p className="max-w-[46ch] text-[1.075rem] leading-relaxed text-pretty text-muted md:text-lg">{profile.intro}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link href={`/${locale}#projects`} className={buttonClass("primary")}>
+                {ui.hero.explore}
+                <ButtonIcon direction="down">
+                  <ArrowDown size={17} aria-hidden="true" />
+                </ButtonIcon>
+              </Link>
+              <Link href={`/${locale}#contact`} className={buttonClass("ghost")}>
+                {ui.hero.contact}
+                <ButtonIcon>
+                  <ArrowUpRight size={17} aria-hidden="true" />
+                </ButtonIcon>
+              </Link>
             </div>
-          </div>
-        </div>
-      </section>
+          </motion.div>
 
-      {/* Short introduction with the round button */}
-      <section className="intro wrap py-24 md:py-40">
-        <div className="grid gap-12 lg:grid-cols-12 lg:gap-10">
-          <Reveal className="lg:col-span-7 lg:col-start-2">
-            <p className="text-[clamp(1.6rem,2.9vw,2.75rem)] leading-[1.25] tracking-[-0.02em]">{profile.intro}</p>
-          </Reveal>
-          <div className="lg:col-span-3 lg:col-start-10">
-            <Reveal delay={0.1}>
-              <p className="flex items-center gap-3 text-fg/80">
-                {profile.available ? (
-                  <span className="pulse-dot shrink-0" aria-hidden="true" />
-                ) : (
-                  <span className="h-2 w-2 shrink-0 rounded-full bg-muted" aria-hidden="true" />
-                )}
-                {profile.available ? profile.availabilityText : ui.hero.unavailable}
-              </p>
-            </Reveal>
-            <div className="intro-button mt-10 md:mt-16">
-              <Magnetic strength={0.45}>
-                <TransitionLink
-                  href="/#about"
-                  className="fill-btn inverse grid h-36 w-36 place-items-center rounded-full bg-bg text-center text-fg md:h-44 md:w-44"
-                >
-                  <span className="px-4 text-[1.0625rem] leading-tight">{ui.about.label}</span>
-                </TransitionLink>
-              </Magnetic>
-            </div>
-          </div>
+          <motion.dl {...rise(0.95)} className="grid gap-x-8 gap-y-5 sm:grid-cols-3 md:col-span-6 md:col-start-7 md:grid-cols-1 lg:grid-cols-3">
+            {meta.map((item) => (
+              <div key={item.label} className="border-t border-line pt-4">
+                <dt className="eyebrow text-[0.68rem]">{item.label}</dt>
+                <dd className="mt-1.5 text-[0.95rem] tabular-nums" suppressHydrationWarning>
+                  {item.value}
+                </dd>
+              </div>
+            ))}
+          </motion.dl>
         </div>
-      </section>
-    </div>
+
+        <motion.div {...rise(1.2)} className="mt-12 hidden items-center gap-3 md:flex" aria-hidden="true">
+          <span className="relative h-10 w-px overflow-hidden bg-line-strong">
+            <motion.span
+              className="absolute inset-x-0 top-0 h-4 bg-accent"
+              animate={reduce ? undefined : { y: [-16, 40] }}
+              transition={{ duration: 1.8, repeat: Infinity, ease: "easeInOut" }}
+            />
+          </span>
+          <span className="eyebrow text-[0.68rem]">{ui.hero.scroll}</span>
+        </motion.div>
+      </motion.div>
+    </section>
   );
 }

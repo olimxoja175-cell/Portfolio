@@ -2,118 +2,115 @@ import { t } from "@/i18n/config";
 
 /**
  * Interface text: buttons, labels, section titles, form messages.
- * Your own content (bio, projects, experience) lives in src/data/site.ts.
- * "{n}" is replaced with a number.
+ * Your own content (bio, projects, experience) is edited in the admin panel.
+ * Words wrapped in *asterisks* are set in the accent colour.
  */
 export const ui = {
-  sample: t("Sample", "Namuna", "Образец"),
-  sampleHint: t(
-    "Placeholder content. Replace it in src/data/site.ts",
-    "Namuna matn. Uni src/data/site.ts faylida almashtiring",
-    "Текст-образец. Замените его в src/data/site.ts",
-  ),
   skip: t("Skip to content", "Asosiy qismga o‘tish", "Перейти к содержанию"),
-  loading: t("Loading portfolio", "Portfolio yuklanmoqda", "Загрузка портфолио"),
   home: t("Home", "Bosh sahifa", "Главная"),
   portfolio: t("Portfolio", "Portfolio", "Портфолио"),
 
   nav: {
     about: t("About", "Men haqimda", "Обо мне"),
     skills: t("Skills", "Ko‘nikmalar", "Навыки"),
+    projects: t("Projects", "Loyihalar", "Проекты"),
     experience: t("Experience", "Tajriba", "Опыт"),
-    work: t("Work", "Loyihalar", "Проекты"),
-    education: t("Education", "Ta’lim", "Образование"),
-    achievements: t("Achievements", "Yutuqlar", "Достижения"),
     contact: t("Contact", "Aloqa", "Контакты"),
   },
 
   header: {
-    resume: t("Resume", "Rezyume", "Резюме"),
-    menu: t("Menu", "Menyu", "Меню"),
-    codeBy: t("Code by {name}", "{name} kodi", "Код: {name}"),
-    navigation: t("Navigation", "Navigatsiya", "Навигация"),
-    close: t("Close", "Yopish", "Закрыть"),
-    siteMenu: t("Site menu", "Sayt menyusi", "Меню сайта"),
-    main: t("Main", "Asosiy", "Основное"),
-    getInTouch: t("Get in touch", "Bog‘lanish", "Связаться"),
-    elsewhere: t("Elsewhere", "Boshqa sahifalar", "Я в сети"),
+    menu: t("Open menu", "Menyuni ochish", "Открыть меню"),
+    close: t("Close menu", "Menyuni yopish", "Закрыть меню"),
+    main: t("Main navigation", "Asosiy navigatsiya", "Основная навигация"),
     language: t("Language", "Til", "Язык"),
-    downloadResume: t("Download resume", "Rezyumeni yuklab olish", "Скачать резюме"),
     toDark: t("Switch to dark theme", "Tungi mavzuga o‘tish", "Включить тёмную тему"),
     toLight: t("Switch to light theme", "Kunduzgi mavzuga o‘tish", "Включить светлую тему"),
+    hire: t("Let’s talk", "Bog‘lanish", "Связаться"),
   },
 
   hero: {
-    explore: t("Explore my work", "Ishlarimni ko‘rish", "Смотреть работы"),
-    contact: t("Get in touch", "Bog‘lanish", "Связаться"),
-    basedIn: t("Located in", "Joylashuv:", "Нахожусь в:"),
-    status: t("Status", "Holat", "Статус"),
+    headline: t(
+      "Building digital experiences that *matter.*",
+      "Mazmunli raqamli *tajribalar* yarataman.",
+      "Создаю цифровой опыт, который *важен.*",
+    ),
+    hello: t("Hi, I’m", "Salom, men", "Привет, я"),
+    explore: t("Explore projects", "Loyihalarni ko‘rish", "Смотреть проекты"),
+    contact: t("Contact me", "Bog‘lanish", "Связаться"),
     unavailable: t("Not available right now", "Hozircha band", "Сейчас недоступен"),
-    scroll: t("Scroll", "Pastga", "Листайте"),
+    location: t("Based in", "Joylashuv", "Город"),
+    localTime: t("Local time", "Mahalliy vaqt", "Местное время"),
+    now: t("Currently", "Hozir", "Сейчас"),
+    scroll: t("Scroll", "Pastga", "Вниз"),
   },
 
   about: {
-    label: t("About me", "Men haqimda", "Обо мне"),
-    how: t("How I work", "Qanday ishlayman", "Как я работаю"),
+    label: t("About", "Men haqimda", "Обо мне"),
+    story: t("My story", "Mening yo‘lim", "Моя история"),
+    philosophy: t("How I work", "Qanday ishlayman", "Как я работаю"),
     interests: t("Interests", "Qiziqishlar", "Интересы"),
-    softSkills: t("Soft skills", "Shaxsiy ko‘nikmalar", "Гибкие навыки"),
-    portraitHint: t("Add your portrait in site.ts", "Rasmingizni site.ts faylida qo‘shing", "Добавьте портрет в site.ts"),
-    portraitAlt: t("Portrait of", "Portret:", "Портрет:"),
+    softSkills: t("Strengths", "Kuchli tomonlarim", "Сильные стороны"),
+    portraitAlt: t("Portrait of {name}", "{name} portreti", "Портрет: {name}"),
   },
 
   skills: {
-    title: t("Skills & *technologies*", "Ko‘nikmalar va *texnologiyalar*", "Навыки и *технологии*"),
-    count: t("{n} categories", "{n} ta toifa", "Категорий: {n}"),
+    label: t("Skills", "Ko‘nikmalar", "Навыки"),
+    title: t("Tools I *build* with.", "*Ishlatadigan* texnologiyalarim.", "Технологии, с которыми я *работаю.*"),
+    text: t(
+      "The languages, frameworks and tools I use every day to turn ideas into working interfaces.",
+      "G‘oyani ishlaydigan interfeysga aylantirish uchun har kuni ishlatadigan tillar, freymvorklar va vositalar.",
+      "Языки, фреймворки и инструменты, которыми я каждый день превращаю идеи в рабочие интерфейсы.",
+    ),
+  },
+
+  projects: {
+    label: t("Projects", "Loyihalar", "Проекты"),
+    title: t("Selected *projects.*", "Tanlangan *loyihalar.*", "Избранные *проекты.*"),
+    text: t(
+      "Real things I have designed and built: from a SaaS platform to small, useful websites.",
+      "O‘zim yaratgan haqiqiy ishlar: SaaS platformadan tortib kichik, foydali saytlargacha.",
+      "Реальные работы, которые я сделал сам: от SaaS-платформы до небольших полезных сайтов.",
+    ),
+    live: t("Live demo", "Jonli demo", "Демо"),
+    code: t("Source", "Kod", "Код"),
+    role: t("Role", "Rol", "Роль"),
+    year: t("Year", "Yil", "Год"),
+    preview: t("Preview of {name}", "{name} ko‘rinishi", "Превью: {name}"),
   },
 
   experience: {
-    title: t("Where I have *worked*", "Qayerda *ishlaganman*", "Где я *работал*"),
-    label: t("Newest first", "Avval eng yangisi", "Сначала новые"),
-    location: t("Location", "Joylashuv", "Место"),
-    technologies: t("Technologies", "Texnologiyalar", "Технологии"),
-    overview: t("Overview", "Umumiy", "Кратко"),
-    responsibilities: t("Responsibilities", "Mas’uliyatlar", "Обязанности"),
+    label: t("Experience", "Tajriba", "Опыт"),
+    title: t("Experience & *learning.*", "Tajriba va *ta’lim.*", "Опыт и *обучение.*"),
+    text: t(
+      "Where I work, where I studied and what I have achieved along the way.",
+      "Qayerda ishlayman, qayerda o‘qiganman va yo‘l-yo‘lakay nimalarga erishganman.",
+      "Где я работаю, где учился и чего добился на этом пути.",
+    ),
+    kinds: {
+      work: t("Work", "Ish", "Работа"),
+      education: t("Education", "Ta’lim", "Образование"),
+      certificate: t("Certificate", "Sertifikat", "Сертификат"),
+      achievement: t("Achievement", "Yutuq", "Достижение"),
+    },
+    responsibilities: t("What I do", "Vazifalarim", "Чем занимаюсь"),
     results: t("Results", "Natijalar", "Результаты"),
-  },
-
-  work: {
-    title: t("Selected *work*", "Tanlangan *loyihalar*", "Избранные *проекты*"),
-    count: t("{n} projects", "{n} ta loyiha", "Проектов: {n}"),
-    view: t("View project", "Loyihani ko‘rish", "Смотреть проект"),
-    open: t("Open", "Ochish", "Открыть"),
-    all: t("All work", "Barcha loyihalar", "Все проекты"),
-    role: t("Role", "Rol", "Роль"),
-    type: t("Type", "Turi", "Тип"),
-    year: t("Year", "Yil", "Год"),
-    live: t("Live demo", "Jonli demo", "Демо"),
-    about: t("About the project", "Loyiha haqida", "О проекте"),
-    features: t("Key features", "Asosiy imkoniyatlar", "Ключевые возможности"),
-    technologies: t("Technologies", "Texnologiyalar", "Технологии"),
-    next: t("Next project", "Keyingi loyiha", "Следующий проект"),
-    nextCursor: t("Next", "Keyingi", "Далее"),
-  },
-
-  education: {
-    view: t("View", "Ko‘rish", "Смотреть"),
-    title: t("Education & *certifications*", "Ta’lim va *sertifikatlar*", "Образование и *сертификаты*"),
-    label: t("Study and training", "O‘qish va malaka oshirish", "Учёба и курсы"),
-    education: t("Education", "Ta’lim", "Образование"),
-    certificates: t("Certificates & courses", "Sertifikat va kurslar", "Сертификаты и курсы"),
-  },
-
-  achievements: {
-    title: t("*Achievements*", "*Yutuqlar*", "*Достижения*"),
-    label: t("Awards and milestones", "Mukofot va marralar", "Награды и вехи"),
+    view: t("View certificate", "Sertifikatni ko‘rish", "Смотреть сертификат"),
   },
 
   contact: {
     label: t("Contact", "Aloqa", "Контакты"),
     email: t("Email", "Email", "Email"),
     phone: t("Phone", "Telefon", "Телефон"),
-    copy: t("Copy", "Nusxalash", "Копировать"),
+    copy: t("Copy email", "Emailni nusxalash", "Скопировать email"),
     copied: t("Copied", "Nusxalandi", "Скопировано"),
-    downloadResume: t("Download resume", "Rezyumeni yuklab olish", "Скачать резюме"),
+    resume: t("Download CV", "CV yuklab olish", "Скачать CV"),
+    formTitle: t("Send a message", "Xabar yuborish", "Написать сообщение"),
+  },
+
+  footer: {
     backToTop: t("Back to top", "Yuqoriga", "Наверх"),
+    rights: t("All rights reserved.", "Barcha huquqlar himoyalangan.", "Все права защищены."),
+    built: t("Designed & built by {name}", "{name} tomonidan yaratilgan", "Дизайн и код: {name}"),
   },
 
   form: {
@@ -138,11 +135,7 @@ export const ui = {
     subject: t("Portfolio enquiry from", "Portfolio orqali murojaat:", "Запрос с портфолио:"),
     errors: {
       invalid_name: t("Please enter your name.", "Ismingizni kiriting.", "Введите ваше имя."),
-      invalid_email: t(
-        "Please enter a valid email address.",
-        "To‘g‘ri email manzil kiriting.",
-        "Введите корректный email.",
-      ),
+      invalid_email: t("Please enter a valid email address.", "To‘g‘ri email manzil kiriting.", "Введите корректный email."),
       invalid_message: t(
         "Please write a message of at least 10 characters.",
         "Kamida 10 ta belgidan iborat xabar yozing.",
