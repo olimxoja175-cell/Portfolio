@@ -1,0 +1,502 @@
+{
+  "profile": {
+    "firstName": "Olimxo‘ja",
+    "lastName": "Ismoilov",
+    "title": {
+      "uz": "Frontend dasturchi",
+      "en": "Frontend Developer",
+      "ru": "Frontend-разработчик"
+    },
+    "intro": {
+      "uz": "Veb-saytlar, Telegram botlar va HR tizimlari yarataman: toza va ishlatishga qulay interfeyslar. Hozir Upgrow jamoasida ishlayman.",
+      "en": "I build websites, Telegram bots and HR systems: clean interfaces that are easy to use. Right now I work in the Upgrow team.",
+      "ru": "Создаю сайты, Telegram-ботов и HR-системы: чистые и удобные интерфейсы. Сейчас работаю в команде Upgrow."
+    },
+    "location": {
+      "uz": "Farg‘ona viloyati, O‘zbekiston",
+      "en": "Fergana region, Uzbekistan",
+      "ru": "Ферганская область, Узбекистан"
+    },
+    "timeZone": "Asia/Tashkent",
+    "available": true,
+    "availabilityText": {
+      "uz": "Hamkorlikka ochiqman",
+      "en": "Open to collaboration",
+      "ru": "Открыт к сотрудничеству"
+    },
+    "portrait": "/media/profile/portret-2.png",
+    "cv": {
+      "uz": "/media/cv/cv-uz.pdf",
+      "en": "/media/cv/cv-en.pdf",
+      "ru": "/media/cv/cv-ru.pdf"
+    },
+    "url": ""
+  },
+  "about": {
+    "statement": {
+      "uz": "Dasturlashni birinchi marta *televizor* va telefonda ko‘rganman. Endi sayt va botlarni o‘zim yarataman.",
+      "en": "I first saw programming on a *TV* and a phone screen. Now I build websites and bots myself.",
+      "ru": "Впервые я увидел программирование по *телевизору* и в телефоне. Теперь сам создаю сайты и ботов."
+    },
+    "paragraphs": [
+      {
+        "uz": "Yoshim 16 da, Farg‘ona viloyatining Dang‘ara tumanidanman. Dasturlashga qiziqishim televizor va telefonda ko‘rganlarimdan boshlangan. 2025-yilda Pro Teach o‘quv markazida bir yil frontend yo‘nalishida o‘qidim, uyda ham mustaqil o‘rganishda davom etaman.",
+        "en": "I am 16 and I come from the Dangara district of the Fergana region. My interest in programming started with what I saw on TV and on a phone. In 2025 I studied frontend development for a year at the Pro Teach learning centre, and I keep learning on my own at home.",
+        "ru": "Мне 16 лет, я из Дангаринского района Ферганской области. Интерес к программированию начался с того, что я увидел по телевизору и в телефоне. В 2025 году я год учился frontend-разработке в учебном центре Pro Teach и продолжаю учиться сам дома."
+      },
+      {
+        "uz": "Hozir Upgrow kompaniyasida ishlayman, bu mening birinchi ish joyim. Ko‘proq veb-saytlar, Telegram botlar va HR loyihalar qilaman. Asosiy yo‘nalishim frontend; backend va PostgreSQL asoslaridan ham xabarim bor, ishda AI vositalaridan foydalanaman.",
+        "en": "Today I work at Upgrow, my first company. Mostly I build websites, Telegram bots and HR projects. My main direction is frontend; I also know the basics of backend and PostgreSQL, and I use AI tools in my work.",
+        "ru": "Сейчас я работаю в Upgrow, это моя первая компания. Чаще всего делаю сайты, Telegram-ботов и HR-проекты. Основное направление — frontend; также знаю основы backend и PostgreSQL и использую в работе AI-инструменты."
+      }
+    ],
+    "philosophy": [],
+    "interests": [
+      {
+        "uz": "Kitob o‘qish",
+        "en": "Reading books",
+        "ru": "Чтение книг"
+      },
+      {
+        "uz": "Veb-saytlar",
+        "en": "Websites",
+        "ru": "Сайты"
+      },
+      {
+        "uz": "Telegram botlar",
+        "en": "Telegram bots",
+        "ru": "Telegram-боты"
+      },
+      {
+        "uz": "AI vositalari",
+        "en": "AI tools",
+        "ru": "AI-инструменты"
+      }
+    ],
+    "softSkills": [
+      {
+        "uz": "Jamoada ishlash",
+        "en": "Teamwork",
+        "ru": "Работа в команде"
+      },
+      {
+        "uz": "Mustaqil o‘rganish",
+        "en": "Self-learning",
+        "ru": "Самообучение"
+      }
+    ]
+  },
+  "skills": [
+    {
+      "title": {
+        "uz": "Tillar",
+        "en": "Languages",
+        "ru": "Языки"
+      },
+      "summary": {
+        "uz": "Har bir sahifa shularda yoziladi.",
+        "en": "What every page is written in.",
+        "ru": "На чём написана каждая страница."
+      },
+      "skills": [
+        {
+          "name": "HTML"
+        },
+        {
+          "name": "CSS"
+        },
+        {
+          "name": "JavaScript"
+        },
+        {
+          "name": "TypeScript"
+        }
+      ]
+    },
+    {
+      "title": {
+        "uz": "Freymvork va kutubxonalar",
+        "en": "Frameworks & Libraries",
+        "ru": "Фреймворки и библиотеки"
+      },
+      "summary": {
+        "uz": "Interfeys va uslublar uchun.",
+        "en": "Interfaces and styling.",
+        "ru": "Для интерфейсов и стилей."
+      },
+      "skills": [
+        {
+          "name": "React"
+        },
+        {
+          "name": "Tailwind CSS"
+        },
+        {
+          "name": "Bootstrap"
+        },
+        {
+          "name": "Sass"
+        }
+      ]
+    },
+    {
+      "title": {
+        "uz": "Vositalar",
+        "en": "Tools",
+        "ru": "Инструменты"
+      },
+      "summary": {
+        "uz": "Kod atrofidagi hamma narsa.",
+        "en": "Everything around the code.",
+        "ru": "Всё, что вокруг кода."
+      },
+      "skills": [
+        {
+          "name": "Git & GitHub"
+        },
+        {
+          "name": "Figma"
+        }
+      ]
+    },
+    {
+      "title": {
+        "uz": "Boshqalar",
+        "en": "Other",
+        "ru": "Другое"
+      },
+      "summary": {
+        "uz": "Ishda yana nimalardan foydalanaman.",
+        "en": "What else I use at work.",
+        "ru": "Что ещё я использую в работе."
+      },
+      "skills": [
+        {
+          "name": {
+            "uz": "AI vositalari",
+            "en": "AI tools",
+            "ru": "AI-инструменты"
+          }
+        },
+        {
+          "name": {
+            "uz": "Telegram botlar",
+            "en": "Telegram bots",
+            "ru": "Telegram-боты"
+          }
+        }
+      ]
+    }
+  ],
+  "experience": [
+    {
+      "company": {
+        "uz": "Upgrow",
+        "en": "Upgrow",
+        "ru": "Upgrow"
+      },
+      "role": {
+        "uz": "Frontend dasturchi",
+        "en": "Frontend Developer",
+        "ru": "Frontend-разработчик"
+      },
+      "period": {
+        "uz": "2026-yil avgust — hozirgacha",
+        "en": "Aug 2026 — Present",
+        "ru": "Август 2026 — сейчас"
+      },
+      "summary": {
+        "uz": "Birinchi ish joyim. Upgrowda har xil loyihalar qilinadi, men ularda jamoa bilan birga ishlayman.",
+        "en": "My first company. Upgrow builds all kinds of projects, and I work on them as part of the team.",
+        "ru": "Моя первая компания. В Upgrow делают самые разные проекты, и я работаю над ними вместе с командой."
+      },
+      "responsibilities": [
+        {
+          "uz": "Veb-saytlar va Telegram botlar yarataman.",
+          "en": "Build websites and Telegram bots.",
+          "ru": "Создаю сайты и Telegram-ботов."
+        },
+        {
+          "uz": "HR loyihalar ustida ishlayman.",
+          "en": "Work on HR projects.",
+          "ru": "Работаю над HR-проектами."
+        },
+        {
+          "uz": "Jamoa bilan hamkorlikda ishlayman.",
+          "en": "Work together with the team.",
+          "ru": "Работаю вместе с командой."
+        }
+      ],
+      "achievements": [],
+      "tech": [
+        "React",
+        "TypeScript",
+        "JavaScript",
+        "Tailwind CSS"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "slug": "chorva-platformasi",
+      "name": {
+        "uz": "Chorva platformasi",
+        "en": "Chorva Platform",
+        "ru": "Chorva платформа"
+      },
+      "type": {
+        "uz": "SaaS platforma",
+        "en": "SaaS platform",
+        "ru": "SaaS-платформа"
+      },
+      "year": "2026",
+      "role": {
+        "uz": "Yakka dasturchi (hammasini o‘zim qildim)",
+        "en": "Solo developer (built all of it)",
+        "ru": "Единственный разработчик (всё сделал сам)"
+      },
+      "description": {
+        "uz": "Chorva fermalarini avtomatlashtirilgan boshqarish: har bir bosh mol, har bir ferma va har bir so‘m bir joyda.",
+        "en": "Automated management for livestock farms: every animal, every farm and every sum in one place.",
+        "ru": "Автоматизированное управление животноводческими фермами: каждая голова скота, каждая ферма и каждый сум в одном месте."
+      },
+      "story": [
+        {
+          "uz": "Platforma barcha chorva fermalaringizni boshqarishni osonlashtiradi. Ishchilar ma’lumotni Telegram bot orqali kiritadi, ega esa natijani real vaqtda ko‘radi va hamma narsadan xabardor bo‘lib turadi.",
+          "en": "The platform makes it easier to run all of your livestock farms. Workers enter data through a Telegram bot, and the owner sees the result in real time and always knows what is happening.",
+          "ru": "Платформа упрощает управление всеми вашими животноводческими фермами. Работники вносят данные через Telegram-бота, а владелец видит результат в реальном времени и всегда в курсе дел."
+        },
+        {
+          "uz": "Tizim uch qismdan iborat: reklama sahifasi (landing), mijoz kabineti va super admin paneli. Hammasi bitta manzil ostida ishlaydi.",
+          "en": "It has three parts: a landing page, a client cabinet and a super-admin panel. All of them are served under a single address.",
+          "ru": "Система состоит из трёх частей: лендинг, кабинет клиента и панель суперадмина. Все они работают под одним адресом."
+        }
+      ],
+      "features": [
+        {
+          "uz": "Mijoz kabineti va super admin paneli: React, TypeScript va Ant Design.",
+          "en": "Client cabinet and super-admin panel built with React, TypeScript and Ant Design.",
+          "ru": "Кабинет клиента и панель суперадмина на React, TypeScript и Ant Design."
+        },
+        {
+          "uz": "Telegram bot: kirish kodi va bildirishnomalar uchun.",
+          "en": "Telegram bot for login codes and notifications.",
+          "ru": "Telegram-бот для кодов входа и уведомлений."
+        },
+        {
+          "uz": "Uch tilda: o‘zbek (lotin), o‘zbek (kirill) va rus.",
+          "en": "Three languages: Uzbek (Latin), Uzbek (Cyrillic) and Russian.",
+          "ru": "Три языка: узбекский (латиница), узбекский (кириллица) и русский."
+        },
+        {
+          "uz": "Har bir kompaniyaning ma’lumoti PostgreSQL’da boshqalardan ajratilgan.",
+          "en": "Each company’s data is kept separate from the others in PostgreSQL.",
+          "ru": "Данные каждой компании отделены от остальных в PostgreSQL."
+        }
+      ],
+      "tech": [
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Redis",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Ant Design",
+        "Next.js",
+        "Telegram Bot"
+      ],
+      "github": "",
+      "live": "https://overcaptious-elodia-laccolithic.ngrok-free.dev/uz",
+      "cover": {
+        "type": "image",
+        "src": "/media/projects/chorva.png",
+        "srcLight": "/media/projects/chorva-light.png"
+      },
+      "tone": "#1f5a3a"
+    },
+    {
+      "slug": "disciplina",
+      "name": {
+        "uz": "Disciplina",
+        "en": "Disciplina",
+        "ru": "Disciplina"
+      },
+      "type": {
+        "uz": "Veb-sayt",
+        "en": "Website",
+        "ru": "Сайт"
+      },
+      "year": "2026",
+      "role": {
+        "uz": "Frontend dasturchi",
+        "en": "Frontend developer",
+        "ru": "Frontend-разработчик"
+      },
+      "description": {
+        "uz": "Kun tartibini rejalashtirish uchun sayt: kunni rejalashtiring, vazifalar ro‘yxatini yuriting va intizomni saqlang.",
+        "en": "A daily routine planner: schedule your day, keep a to-do list and stay disciplined.",
+        "ru": "Сайт для планирования распорядка дня: расписание, список дел и дисциплина."
+      },
+      "story": [
+        {
+          "uz": "Disciplina kun tartibingizni rejalashtirish uchun qilingan. Jadval tuzasiz, vazifalar ro‘yxatini yuritasiz va ularni birma-bir bajarib borasiz.",
+          "en": "Disciplina is made for planning your day. You lay out a schedule, keep a list of tasks and tick them off one at a time.",
+          "ru": "Disciplina создана для планирования дня. Вы составляете расписание, ведёте список задач и выполняете их одну за другой."
+        }
+      ],
+      "features": [
+        {
+          "uz": "Kunlik jadval rejalashtirgich.",
+          "en": "Schedule planner for the day.",
+          "ru": "Планировщик расписания на день."
+        },
+        {
+          "uz": "Vazifalar ro‘yxati.",
+          "en": "To-do list.",
+          "ru": "Список дел."
+        },
+        {
+          "uz": "Ruhlantiruvchi iqtiboslar.",
+          "en": "Motivational quotes.",
+          "ru": "Мотивирующие цитаты."
+        },
+        {
+          "uz": "Tungi va kunduzgi mavzu.",
+          "en": "Dark and light themes.",
+          "ru": "Тёмная и светлая темы."
+        }
+      ],
+      "tech": [
+        "HTML",
+        "CSS",
+        "JavaScript"
+      ],
+      "github": "",
+      "live": "https://effortless-sfogliatella-f9e2d6.netlify.app/",
+      "cover": {
+        "type": "image",
+        "src": "/media/projects/disciplina.png",
+        "srcLight": "/media/projects/disciplina-light.png"
+      },
+      "tone": "#2f4a3a"
+    },
+    {
+      "slug": "ramadan-kareem",
+      "name": {
+        "uz": "Ramadan Kareem",
+        "en": "Ramadan Kareem",
+        "ru": "Ramadan Kareem"
+      },
+      "type": {
+        "uz": "Veb-sayt",
+        "en": "Website",
+        "ru": "Сайт"
+      },
+      "year": "2026",
+      "role": {
+        "uz": "Frontend dasturchi",
+        "en": "Frontend developer",
+        "ru": "Frontend-разработчик"
+      },
+      "description": {
+        "uz": "Ramazon oyi uchun qilingan veb-sayt: iftorgacha sanoq, namoz vaqtlari, taqvim, duolar va boshqalar.",
+        "en": "A website made for the month of Ramadan: iftar countdown, prayer times, calendar, duas and more.",
+        "ru": "Сайт, созданный к месяцу Рамадан: отсчёт до ифтара, время намаза, календарь, дуа и другое."
+      },
+      "story": [
+        {
+          "uz": "Sayt Ramazon oyida kerak bo‘ladigan narsalarni bir joyga jamlaydi: iftorgacha sanoq, namoz vaqtlari, Ramazon taqvimi, Qur’on, kundalik duolar va taomlar retsepti.",
+          "en": "The site brings together what is needed during Ramadan: a countdown to iftar, prayer times, the Ramadan calendar, the Quran, daily duas and recipes.",
+          "ru": "Сайт собирает в одном месте всё нужное в Рамадан: отсчёт до ифтара, время намаза, календарь Рамадана, Коран, ежедневные дуа и рецепты."
+        }
+      ],
+      "features": [
+        {
+          "uz": "Iftorgacha jonli sanoq.",
+          "en": "Live countdown to iftar.",
+          "ru": "Живой отсчёт до ифтара."
+        },
+        {
+          "uz": "Namoz vaqtlari va Ramazon taqvimi.",
+          "en": "Prayer times and Ramadan calendar.",
+          "ru": "Время намаза и календарь Рамадана."
+        },
+        {
+          "uz": "Qur’on, kundalik duolar va retseptlar.",
+          "en": "Quran, daily duas and recipes.",
+          "ru": "Коран, ежедневные дуа и рецепты."
+        },
+        {
+          "uz": "Tungi va kunduzgi mavzu.",
+          "en": "Dark and light themes.",
+          "ru": "Тёмная и светлая темы."
+        }
+      ],
+      "tech": [
+        "HTML",
+        "Tailwind CSS",
+        "JavaScript"
+      ],
+      "github": "",
+      "live": "https://celebrated-melba-7f8fc7.netlify.app/",
+      "cover": {
+        "type": "image",
+        "src": "/media/projects/ramadan.png",
+        "srcLight": "/media/projects/ramadan-light.png"
+      },
+      "tone": "#5c4a1f"
+    }
+  ],
+  "education": [
+    {
+      "title": {
+        "uz": "Frontend dasturlash",
+        "en": "Frontend development",
+        "ru": "Frontend-разработка"
+      },
+      "place": {
+        "uz": "Pro Teach o‘quv markazi",
+        "en": "Pro Teach learning centre",
+        "ru": "Учебный центр Pro Teach"
+      },
+      "period": "2025",
+      "note": {
+        "uz": "Bir yillik kurs.",
+        "en": "One-year course.",
+        "ru": "Годовой курс."
+      }
+    }
+  ],
+  "certifications": [],
+  "achievements": [],
+  "contact": {
+    "heading": {
+      "uz": "Loyiha yoki taklifingiz bormi? *Gaplashamiz.*",
+      "en": "Have a project or an idea? *Let’s talk.*",
+      "ru": "Есть проект или идея? *Давайте обсудим.*"
+    },
+    "message": {
+      "uz": "Nima qurmoqchi ekaningiz haqida bir necha qator yozing. Telegram orqali eng tez javob beraman.",
+      "en": "Send a few lines about what you want to build. Telegram is the fastest way to reach me.",
+      "ru": "Напишите пару строк о том, что вы хотите сделать. Быстрее всего я отвечаю в Telegram."
+    },
+    "email": "olimxoja175@gmail.com",
+    "telegram": {
+      "label": "@Olimxoja_Upgrow",
+      "href": "https://t.me/Olimxoja_Upgrow"
+    },
+    "github": {
+      "label": "olimxoja175-cell",
+      "href": "https://github.com/olimxoja175-cell"
+    },
+    "linkedin": {
+      "label": "olimxoja-ismoilov",
+      "href": "https://www.linkedin.com/in/olimxoja-ismoilov-555692389/"
+    },
+    "phone": {
+      "label": "+998 90 550 34 72",
+      "href": "tel:+998905503472"
+    }
+  }
+}
