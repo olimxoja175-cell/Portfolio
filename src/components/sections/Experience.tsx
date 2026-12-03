@@ -1,124 +1,167 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Plus } from "lucide-react";
+import { motion } from "framer-motion";
+import { ArrowUpRight, Award, Briefcase, GraduationCap, Trophy, type LucideIcon } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
-import Reveal from "@/components/ui/Reveal";
-import SampleTag from "@/components/ui/SampleTag";
-import SectionHeading from "@/components/ui/SectionHeading";
+import { ExternalLink } from "@/components/ui/Button";
+import { EASE } from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
-const EASE = [0.16, 1, 0.3, 1] as const;
+type Kind = "work" | "education" | "certificate" | "achievement";
+
+type Entry = {
+  kind: Kind;
+  period: string;
+  title: string;
+  place?: string;
+  summary?: string;
+  lists: { title: string; items: string[] }[];
+  tech: string[];
+  link?: string;
+};
+
+const ICONS: Record<Kind, LucideIcon> = {
+  work: Briefcase,
+  education: GraduationCap,
+  certificate: Award,
+  achievement: Trophy,
+};
+
+/** Work, education, certificates and achievements as one timeline, in that order. */
+function useEntries(): Entry[] {
+  const { experience, education, certifications, achievements, ui } = useContent();
+  return [
+    ...experience.map((item) => ({
+      kind: "work" as const,
+      period: item.period,
+      title: item.role,
+      place: [item.company, item.location].filter(Boolean).join(" · "),
+      summary: item.summary,
+      lists: [
+        { title: ui.experience.responsibilities, items: item.responsibilities },
+        { title: ui.experience.results, items: item.achievements },
+      ],
+      tech: item.tech,
+    })),
+    ...education.map((item) => ({
+      kind: "education" as const,
+      period: item.period,
+      title: item.title,
+      place: item.place,
+      summary: item.note,
+      lists: [],
+      tech: [],
+      link: item.link,
+    })),
+    ...certifications.map((item) => ({
+      kind: "certificate" as const,
+      period: item.period,
+      title: item.title,
+      place: item.place,
+      summary: item.note,
+      lists: [],
+      tech: [],
+      link: item.link || item.image,
+    })),
+    ...achievements.map((item) => ({
+      kind: "achievement" as const,
+      period: item.year,
+      title: item.title,
+      summary: item.description,
+      lists: [],
+      tech: [],
+    })),
+  ];
+}
 
 export default function Experience() {
-  const { experience, ui } = useContent();
-  const [open, setOpen] = useState<number | null>(0);
+  const { ui } = useContent();
+  const entries = useEntries();
+  if (!entries.length) return null;
 
   return (
-    <section id="experience" className="py-24 md:py-40">
+    <section id="experience" aria-labelledby="experience-title" className="section border-t border-line bg-bg-2">
       <div className="wrap">
-        <SectionHeading title={ui.experience.title} label={ui.experience.label} />
+        <SectionHeader id="experience-title" index="04" label={ui.experience.label} title={ui.experience.title} text={ui.experience.text} />
 
-        <Reveal as="ol" stagger={0.1} className="border-t border-line">
-          {experience.map((job, i) => {
-            const isOpen = open === i;
-            const panelId = `experience-panel-${i}`;
+        <ol className="relative md:ml-[calc(25%+0.5rem)]">
+          {/* The line grows as the timeline scrolls into view */}
+          <motion.span
+            aria-hidden="true"
+            className="absolute top-2 bottom-2 left-[7px] w-px origin-top bg-line-strong"
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true, margin: "0px 0px -20% 0px" }}
+            transition={{ duration: 1.4, ease: EASE }}
+          />
+
+          {entries.map((entry, i) => {
+            const Icon = ICONS[entry.kind];
+            const lists = entry.lists.filter((list) => list.items.length);
             return (
-              <li key={i} className="group/row relative border-b border-line">
-                {/* Soft wash that slides in behind the row on hover */}
-                <span
-                  aria-hidden="true"
-                  className="pointer-events-none absolute -inset-x-3 inset-y-0 origin-bottom scale-y-0 rounded-2xl bg-surface md:-inset-x-8 transition-transform duration-500 ease-(--ease-out-expo) group-hover/row:scale-y-100"
-                />
-                <button
-                  type="button"
-                  onClick={() => setOpen(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  className="relative grid w-full grid-cols-[1fr_auto] items-center gap-x-6 gap-y-2 py-7 text-left md:grid-cols-12 md:gap-x-10 md:py-10"
-                >
-                  <span className="label col-span-2 text-muted md:col-span-3">{job.period}</span>
-                  <span className="md:col-span-5">
-                    <span className="block font-display text-[clamp(1.75rem,3.6vw,3.5rem)] leading-[1.02] font-medium tracking-[-0.035em]">
-                      {job.company}
-                    </span>
-                  </span>
-                  <span className="col-start-1 flex flex-wrap items-center gap-3 text-lg text-fg/85 md:col-span-3 md:col-start-auto">
-                    {job.role}
-                    <SampleTag show={job.sample} />
-                  </span>
-                  <span className="col-start-2 row-start-2 justify-self-end md:col-span-1 md:col-start-auto md:row-start-auto">
-                    <span
-                      className={`grid h-11 w-11 place-items-center rounded-full border transition-[transform,background-color,border-color,color] duration-500 ease-(--ease-out-expo) ${
-                        isOpen ? "rotate-45 border-accent bg-accent text-bg" : "border-line"
-                      }`}
-                    >
-                      <Plus size={18} aria-hidden="true" />
-                    </span>
-                  </span>
-                </button>
+              <motion.li
+                key={`${entry.kind}-${i}`}
+                initial={{ opacity: 0, y: 28 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, margin: "0px 0px -10% 0px" }}
+                transition={{ duration: 0.8, ease: EASE }}
+                className="relative pb-14 pl-10 last:pb-0 md:pl-14"
+              >
+                <span aria-hidden="true" className="absolute top-1.5 left-0 grid h-[15px] w-[15px] place-items-center rounded-full border border-accent bg-bg-2">
+                  <span className="h-[5px] w-[5px] rounded-full bg-accent" />
+                </span>
 
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      id={panelId}
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.7, ease: EASE }}
-                      className="relative overflow-hidden"
-                    >
-                      <div className="grid gap-10 pt-2 pb-10 md:grid-cols-12 md:pb-14">
-                        <div className="order-last md:order-none md:col-span-3">
-                          {job.location && (
-                            <>
-                              <h4 className="label mb-3 text-muted">{ui.experience.location}</h4>
-                              <p>{job.location}</p>
-                            </>
-                          )}
-                          <h4 className={`label mb-4 text-muted ${job.location ? "mt-8" : ""}`}>{ui.experience.technologies}</h4>
-                          <ul className="flex flex-wrap gap-2 md:max-w-[16rem]">
-                            {job.tech.map((t, k) => (
-                              <li key={`${t}-${k}`} className="rounded-full border border-line px-3.5 py-1.5 text-sm">
-                                {t}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="md:col-span-5">
-                          <h4 className="label mb-3 text-muted">{ui.experience.overview}</h4>
-                          <p className="max-w-[46ch] text-xl leading-snug">{job.summary}</p>
-                          <h4 className="label mt-8 mb-4 text-muted">{ui.experience.responsibilities}</h4>
-                          <ul className="space-y-3">
-                            {job.responsibilities.map((item) => (
-                              <li key={item} className="flex gap-4 text-fg/85">
-                                <span className="mt-[0.7em] h-px w-4 shrink-0 bg-muted" aria-hidden="true" />
-                                {item}
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                        {job.achievements.length > 0 && (
-                          <div className="md:col-span-4">
-                            <h4 className="label mb-4 text-accent">{ui.experience.results}</h4>
-                            <ul className="space-y-3">
-                              {job.achievements.map((item) => (
-                                <li key={item} className="flex gap-4 border-b border-line pb-3 last:border-0">
-                                  <span className="mt-[0.7em] h-px w-4 shrink-0 bg-accent" aria-hidden="true" />
-                                  {item}
-                                </li>
-                              ))}
-                            </ul>
-                          </div>
-                        )}
+                {/* On wide screens the period sits to the left of the line */}
+                <p className="eyebrow mb-3 flex flex-wrap items-center gap-x-3 gap-y-1 md:absolute md:top-0.5 md:right-[calc(100%+2.5rem)] md:mb-0 md:w-max md:max-w-[14rem] md:justify-end md:text-right">
+                  <span className="text-fg tabular-nums">{entry.period}</span>
+                </p>
+
+                <p className="eyebrow mb-2 flex items-center gap-2 text-[0.68rem]">
+                  <Icon size={13} aria-hidden="true" className="text-accent-ink" />
+                  {ui.experience.kinds[entry.kind]}
+                </p>
+                <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.03em]">{entry.title}</h3>
+                {entry.place && <p className="mt-1 text-muted">{entry.place}</p>}
+                {entry.summary && <p className="mt-4 max-w-[60ch] text-pretty">{entry.summary}</p>}
+
+                {lists.length > 0 && (
+                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                    {lists.map((list) => (
+                      <div key={list.title}>
+                        <h4 className="eyebrow mb-3 text-[0.68rem]">{list.title}</h4>
+                        <ul className="space-y-2 text-[0.95rem] text-muted">
+                          {list.items.map((item) => (
+                            <li key={item} className="flex gap-3">
+                              <span aria-hidden="true" className="mt-[0.7em] h-px w-3 shrink-0 bg-accent" />
+                              {item}
+                            </li>
+                          ))}
+                        </ul>
                       </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
+                    ))}
+                  </div>
+                )}
+
+                {entry.tech.length > 0 && (
+                  <ul className="mt-6 flex flex-wrap gap-1.5">
+                    {entry.tech.map((tech) => (
+                      <li key={tech} className="rounded-md border border-line px-2 py-1 font-mono text-[0.7rem] text-muted">
+                        {tech}
+                      </li>
+                    ))}
+                  </ul>
+                )}
+
+                {entry.link && (
+                  <ExternalLink href={entry.link} className="group mt-5 inline-flex items-center gap-1.5 text-[0.9rem] text-accent-ink">
+                    {ui.experience.view}
+                    <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                  </ExternalLink>
+                )}
+              </motion.li>
             );
           })}
-        </Reveal>
+        </ol>
       </div>
     </section>
   );

@@ -1,28 +1,15 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, Geist, Geist_Mono, Instrument_Serif, Onest, Playfair_Display } from "next/font/google";
-import AppShell from "@/components/AppShell";
-import Cursor from "@/components/Cursor";
-import Header from "@/components/Header";
+import { Geist, Geist_Mono } from "next/font/google";
+import { ThemeProvider } from "next-themes";
+import Footer from "@/components/Footer";
 import LocaleProvider from "@/components/LocaleProvider";
+import Navbar from "@/components/Navbar";
 import { defaultLocale, isLocale, locales } from "@/i18n/config";
 import { loadContent } from "@/i18n/load";
-import { themeInitScript } from "@/lib/theme";
 import "../globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin", "latin-ext", "cyrillic"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin", "latin-ext", "cyrillic"] });
-const bricolage = Bricolage_Grotesque({ variable: "--font-bricolage", subsets: ["latin", "latin-ext"] });
-const instrument = Instrument_Serif({
-  variable: "--font-instrument",
-  subsets: ["latin", "latin-ext"],
-  weight: "400",
-  style: ["normal", "italic"],
-});
-// Cyrillic companions, used on Russian pages only (see `:lang(ru)` in globals.css).
-const onest = Onest({ variable: "--font-onest", subsets: ["cyrillic"], preload: false });
-const playfair = Playfair_Display({ variable: "--font-playfair", subsets: ["cyrillic"], style: ["italic"], preload: false });
-
-const fonts = [geistSans, geistMono, bricolage, instrument, onest, playfair].map((font) => font.variable).join(" ");
 
 const ogLocale = { en: "en_US", uz: "uz_UZ", ru: "ru_RU" } as const;
 
@@ -67,12 +54,16 @@ export async function generateMetadata({ params }: LayoutProps<"/[lang]">): Prom
 }
 
 export const viewport: Viewport = {
-  themeColor: "#15181e",
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#111310" },
+    { media: "(prefers-color-scheme: light)", color: "#f1f2ec" },
+  ],
   colorScheme: "dark light",
 };
 
-// Runs before paint: after a language switch the loading counter is skipped.
-const introScript = `try{if(sessionStorage.getItem("lang-switch")!==null)document.documentElement.setAttribute("data-quick-intro","")}catch(e){}`;
+// next-themes inlines a script that sets the theme before the first paint. React only
+// warns about <script> rendered on the client, so there it becomes inert text.
+const themeScriptProps = { type: typeof window === "undefined" ? "text/javascript" : "text/plain" };
 
 export default async function RootLayout({ children, params }: LayoutProps<"/[lang]">) {
   const { lang } = await params;
@@ -92,31 +83,28 @@ export default async function RootLayout({ children, params }: LayoutProps<"/[la
   };
 
   return (
-    <html lang={locale} suppressHydrationWarning className={`${fonts} antialiased`}>
+    <html lang={locale} suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable} antialiased`}>
       <body>
-        {/* Sets the theme before the first paint, so there is no flash of the wrong one. */}
-        <script
-          type={typeof window === "undefined" ? "text/javascript" : "text/plain"}
-          suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: themeInitScript + ";" + introScript }}
-        />
-        <a
-          href="#main"
-          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[120] focus:rounded-full focus:bg-fg focus:px-5 focus:py-3 focus:text-bg"
-        >
-          {ui.skip}
-        </a>
-        <LocaleProvider content={content}>
-          <AppShell>
-            <Header />
-            <main id="main">{children}</main>
-          </AppShell>
-        </LocaleProvider>
-        <Cursor />
+        <ThemeProvider attribute="data-theme" defaultTheme="dark" enableSystem={false} disableTransitionOnChange scriptProps={themeScriptProps}>
+          <a
+            href="#main"
+            className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-full focus:bg-accent focus:px-5 focus:py-3 focus:text-on-accent"
+          >
+            {ui.skip}
+          </a>
+          <LocaleProvider content={content}>
+            <Navbar />
+            <main id="main" tabIndex={-1} className="outline-none">
+              {children}
+            </main>
+            <Footer />
+          </LocaleProvider>
+        </ThemeProvider>
         <script
           type={typeof window === "undefined" ? "application/ld+json" : "text/plain"}
           suppressHydrationWarning
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
+        />
       </body>
     </html>
   );

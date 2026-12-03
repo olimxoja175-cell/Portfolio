@@ -5,7 +5,7 @@ import { useState, type FormEvent } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowUpRight, Check, LoaderCircle } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
-import Magnetic from "@/components/ui/Magnetic";
+import { buttonClass, ButtonIcon } from "@/components/ui/Button";
 
 type Status =
   | { kind: "idle" }
@@ -59,16 +59,16 @@ export default function ContactForm() {
   const sending = status.kind === "sending";
 
   return (
-    <form onSubmit={onSubmit} className="grid gap-7">
-      <div className="grid gap-7 sm:grid-cols-2">
+    <form onSubmit={onSubmit} className="grid gap-5">
+      <div className="grid gap-5 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="label text-muted">
+          <label htmlFor="contact-name" className="eyebrow mb-2 block text-[0.68rem]">
             {text.name}
           </label>
           <input id="contact-name" name="name" required maxLength={100} autoComplete="name" placeholder={text.namePlaceholder} className="field" />
         </div>
         <div>
-          <label htmlFor="contact-email" className="label text-muted">
+          <label htmlFor="contact-email" className="eyebrow mb-2 block text-[0.68rem]">
             {text.email}
           </label>
           <input
@@ -84,7 +84,7 @@ export default function ContactForm() {
         </div>
       </div>
       <div>
-        <label htmlFor="contact-message" className="label text-muted">
+        <label htmlFor="contact-message" className="eyebrow mb-2 block text-[0.68rem]">
           {text.message}
         </label>
         <textarea
@@ -105,25 +105,15 @@ export default function ContactForm() {
         <input id="contact-company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
 
-      <div className="flex flex-wrap items-center gap-6">
-        <Magnetic>
-          <button
-            type="submit"
-            disabled={sending}
-            className="group inline-flex items-center gap-3 rounded-full bg-accent py-3 pr-3 pl-7 font-medium text-bg transition-colors duration-300 hover:bg-fg disabled:opacity-70"
-          >
-            {sending ? text.sending : text.send}
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-bg text-fg transition-transform duration-500 ease-(--ease-out-expo) group-hover:rotate-45">
-              {sending ? (
-                <LoaderCircle size={16} className="animate-spin" aria-hidden="true" />
-              ) : (
-                <ArrowUpRight size={16} aria-hidden="true" />
-              )}
-            </span>
-          </button>
-        </Magnetic>
+      <div className="mt-2 flex flex-wrap items-center gap-5">
+        <button type="submit" disabled={sending} className={buttonClass("primary")}>
+          {sending ? text.sending : text.send}
+          <ButtonIcon>
+            {sending ? <LoaderCircle size={16} className="animate-spin" aria-hidden="true" /> : <ArrowUpRight size={16} aria-hidden="true" />}
+          </ButtonIcon>
+        </button>
 
-        <div aria-live="polite" className="min-h-6 flex-1">
+        <div aria-live="polite" className="min-h-6 flex-1 text-[0.92rem]">
           <AnimatePresence mode="wait">
             {status.kind === "sent" && (
               <motion.p
@@ -131,7 +121,7 @@ export default function ContactForm() {
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0 }}
-                className="flex items-center gap-2 text-ok"
+                className="flex items-center gap-2 text-accent-ink"
               >
                 <Check size={16} aria-hidden="true" /> {text.sent}
               </motion.p>
@@ -142,7 +132,7 @@ export default function ContactForm() {
               </motion.p>
             )}
             {status.kind === "error" && (
-              <motion.p key="error" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-accent">
+              <motion.p key="error" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="text-[#e5484d]">
                 {text.errors[status.code as keyof typeof text.errors] ?? text.errors.generic}
               </motion.p>
             )}

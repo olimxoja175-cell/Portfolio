@@ -13,5 +13,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       alternates: { languages: Object.fromEntries(locales.map((l) => [l, `${base}/${l}${path}`])) },
     }));
 
-  return [...entry("", 1), ...site.projects.flatMap((p) => entry(`/work/${p.slug}`, 0.7))];
+  return entry("", 1);
 }

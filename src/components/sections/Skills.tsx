@@ -1,140 +1,53 @@
 "use client";
 
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
-import { Plus } from "lucide-react";
-import type { SkillCategory } from "@/data/site";
+import { motion } from "framer-motion";
 import { useContent } from "@/components/LocaleProvider";
-import Reveal from "@/components/ui/Reveal";
-import SampleTag from "@/components/ui/SampleTag";
-import SectionHeading from "@/components/ui/SectionHeading";
-
-const EASE = [0.16, 1, 0.3, 1] as const;
-
-function SkillList({ category }: { category: SkillCategory }) {
-  return (
-    <ul>
-      {category.skills.map((skill, i) => (
-        <motion.li
-          key={skill.name}
-          initial={{ opacity: 0, y: 22 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: EASE, delay: i * 0.05 }}
-          className={`grid items-baseline gap-1 border-b border-line py-4 md:gap-8 md:py-5 ${skill.note ? "md:grid-cols-[minmax(0,2fr)_minmax(0,3fr)]" : ""}`}
-        >
-          <span className="font-display text-2xl font-medium tracking-tight md:text-3xl">{skill.name}</span>
-          {skill.note && <span className="text-muted">{skill.note}</span>}
-        </motion.li>
-      ))}
-    </ul>
-  );
-}
+import { TechIcon, techColor } from "@/components/ui/icons";
+import Reveal, { EASE } from "@/components/ui/Reveal";
+import SectionHeader from "@/components/ui/SectionHeader";
 
 export default function Skills() {
   const { skills, ui } = useContent();
-  const [active, setActive] = useState(0);
-  const [openMobile, setOpenMobile] = useState<number | null>(0);
-  const current = skills[active];
 
   return (
-    <section id="skills" className="bg-surface py-24 md:py-40">
+    <section id="skills" aria-labelledby="skills-title" className="section border-t border-line bg-bg-2">
       <div className="wrap">
-        <SectionHeading title={ui.skills.title} label={ui.skills.count.replace("{n}", String(skills.length))} />
+        <SectionHeader id="skills-title" index="02" label={ui.skills.label} title={ui.skills.title} text={ui.skills.text} />
 
-        {/* Desktop: pick a category on the left, read its stack on the right */}
-        <div className="hidden gap-10 lg:grid lg:grid-cols-12">
-          <Reveal as="ul" stagger={0.06} className="lg:col-span-5">
-            {skills.map((category, i) => {
-              const isActive = i === active;
-              return (
-                <li key={category.title}>
-                  <button
-                    type="button"
-                    onMouseEnter={() => setActive(i)}
-                    onFocus={() => setActive(i)}
-                    onClick={() => setActive(i)}
-                    aria-pressed={isActive}
-                    className="group flex w-full items-center gap-5 py-3 text-left"
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={`h-px bg-accent transition-[width] duration-500 ease-(--ease-out-expo) ${isActive ? "w-10" : "w-0"}`}
-                    />
-                    <span
-                      className={`font-display text-[clamp(1.5rem,2.4vw,2.5rem)] leading-tight font-medium tracking-[-0.03em] transition-colors duration-300 ${
-                        isActive ? "text-fg" : "text-muted/60 group-hover:text-fg"
-                      }`}
+        <div className="divide-y divide-line border-y border-line">
+          {skills.map((category, c) => (
+            <div key={category.title} className="grid gap-6 py-8 md:grid-cols-12 md:gap-8 md:py-10">
+              <Reveal className="md:col-span-4">
+                <p className="font-mono text-xs text-accent-ink">0{c + 1}</p>
+                <h3 className="mt-2 text-xl font-semibold tracking-[-0.03em]">{category.title}</h3>
+                {category.summary && <p className="mt-1.5 max-w-[30ch] text-[0.95rem] text-muted">{category.summary}</p>}
+              </Reveal>
+
+              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:col-span-8 lg:grid-cols-4">
+                {category.skills.map((skill, i) => {
+                  const color = techColor(skill.name);
+                  return (
+                    <motion.li
+                      key={skill.name}
+                      initial={{ opacity: 0, y: 14 }}
+                      whileInView={{ opacity: 1, y: 0 }}
+                      viewport={{ once: true, margin: "0px 0px -8% 0px" }}
+                      transition={{ duration: 0.6, ease: EASE, delay: i * 0.05 }}
+                      style={color ? ({ "--brand": color } as React.CSSProperties) : undefined}
+                      className="group card flex items-center gap-3 rounded-xl px-4 py-3.5 transition-[border-color,transform] duration-300 ease-(--ease-out-expo) hover:-translate-y-0.5 hover:border-line-strong"
+                      title={skill.note || undefined}
                     >
-                      {category.title}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </Reveal>
-
-          <div className="lg:col-span-6 lg:col-start-7">
-            <div className="sticky top-28 min-h-[26rem]">
-              <AnimatePresence mode="wait">
-                <motion.div
-                  key={current.title}
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  exit={{ opacity: 0, y: -12 }}
-                  transition={{ duration: 0.25 }}
-                >
-                  <div className="mb-4 flex items-center justify-between gap-4 border-b border-line pb-5">
-                    <p className="text-lg text-muted">{current.summary}</p>
-                    <SampleTag show={current.sample} />
-                  </div>
-                  <SkillList category={current} />
-                </motion.div>
-              </AnimatePresence>
+                      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-bg-2 text-muted transition-colors duration-300 group-hover:text-[var(--brand,var(--accent-text))]">
+                        <TechIcon name={skill.name} size={18} />
+                      </span>
+                      <span className="text-[0.92rem] leading-tight font-medium">{skill.name}</span>
+                    </motion.li>
+                  );
+                })}
+              </ul>
             </div>
-          </div>
+          ))}
         </div>
-
-        {/* Mobile and tablet: one category open at a time */}
-        <ul className="border-t border-line lg:hidden">
-          {skills.map((category, i) => {
-            const isOpen = openMobile === i;
-            return (
-              <li key={category.title} className="border-b border-line">
-                <button
-                  type="button"
-                  onClick={() => setOpenMobile(isOpen ? null : i)}
-                  aria-expanded={isOpen}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
-                >
-                  <span className="font-display text-2xl font-medium tracking-tight">{category.title}</span>
-                  <Plus
-                    aria-hidden="true"
-                    className={`h-5 w-5 shrink-0 transition-transform duration-500 ease-(--ease-out-expo) ${isOpen ? "rotate-45 text-accent" : ""}`}
-                  />
-                </button>
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: "auto", opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ duration: 0.6, ease: EASE }}
-                      className="overflow-hidden"
-                    >
-                      <div className="pb-6">
-                        <div className="mb-2 flex items-center justify-between gap-4">
-                          <p className="text-muted">{category.summary}</p>
-                          <SampleTag show={category.sample} />
-                        </div>
-                        <SkillList category={category} />
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
   );
