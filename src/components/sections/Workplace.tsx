@@ -83,29 +83,6 @@ export default function Workplace() {
             ) : (
               shot
             )}
-
-            {/* Company figures */}
-            <dl className="mt-6 grid grid-cols-3 gap-3">
-              {w.stats.map((stat, i) => (
-                <motion.div
-                  key={stat.label}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.7, ease: EASE, delay: 0.15 + i * 0.1 }}
-                  className="rounded-2xl border border-line bg-bg-2 px-4 py-4 sm:px-5"
-                >
-                  <dt className="sr-only">{stat.label}</dt>
-                  <dd>
-                    <span className="block text-[clamp(1.6rem,3.4vw,2.4rem)] leading-none font-semibold tracking-[-0.04em] text-accent-ink">
-                      {stat.value}
-                    </span>
-                    <span className="mt-2 block text-[0.82rem] leading-snug text-muted">{stat.label}</span>
-                  </dd>
-                </motion.div>
-              ))}
-            </dl>
-            <p className="mt-3 font-mono text-[0.7rem] text-muted">{w.source}</p>
           </motion.div>
 
           {/* About the company and my part */}

@@ -100,12 +100,6 @@ export const ui = {
       "Upgrow — Toshkent, Dubay va Istanbulda faoliyat yuritadigan IT autsorsing agentligi. Kompaniya bizneslar uchun veb-saytlar, mobil ilovalar, ERP va CRM tizimlar hamda Telegram botlar yaratadi: g‘oyadan tortib ishga tushirish va qo‘llab-quvvatlashgacha. Bu jamoada har kuni haqiqiy mijozlar loyihalarida, tajribali mutaxassislar bilan yonma-yon ishlayman.",
       "Upgrow — IT-аутсорсинговое агентство, работающее в Ташкенте, Дубае и Стамбуле. Компания создаёт для бизнеса сайты, мобильные приложения, ERP и CRM-системы и Telegram-боты: от идеи до запуска и поддержки. В этой команде я каждый день работаю над реальными клиентскими проектами рядом с опытными специалистами.",
     ),
-    stats: [
-      { value: "40+", label: t("projects delivered", "yakunlangan loyiha", "завершённых проектов") },
-      { value: "15", label: t("specialists", "mutaxassis jamoada", "специалистов") },
-      { value: "3", label: t("countries it works in", "davlatda faoliyat", "страны работы") },
-    ],
-    source: t("Company figures, from upgrow.uz", "Kompaniya raqamlari upgrow.uz saytidan olingan", "Данные компании с сайта upgrow.uz"),
     role: t("Position", "Lavozimim", "Должность"),
     since: t("Period", "Davr", "Период"),
     projects: t("My projects there", "Ishtirok etganlarim", "Мои проекты"),
