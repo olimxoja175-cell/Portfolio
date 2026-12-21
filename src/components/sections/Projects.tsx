@@ -109,19 +109,19 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "0px 0px -10% 0px" }}
       transition={{ duration: 0.9, ease: EASE, delay: featured ? 0 : (index % 2) * 0.1 }}
-      className={`group grid gap-7 ${featured ? "md:col-span-2 lg:grid-cols-12 lg:items-center lg:gap-12" : ""}`}
+      className={`group grid min-w-0 grid-cols-1 gap-7 ${featured ? "md:col-span-2 lg:grid-cols-12 lg:items-center lg:gap-12" : ""}`}
     >
       <motion.div
         initial={{ clipPath: "inset(18% 10% 18% 10% round 28px)", scale: 0.94 }}
         whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)", scale: 1 }}
         viewport={{ once: true, margin: "0px 0px -15% 0px" }}
         transition={{ duration: 1.3, ease: EASE }}
-        className={featured ? "lg:col-span-7" : ""}
+        className={`min-w-0 ${featured ? "lg:col-span-7" : ""}`}
       >
         <Preview project={project} featured={featured} />
       </motion.div>
 
-      <div className={featured ? "lg:col-span-5" : ""}>
+      <div className={`min-w-0 ${featured ? "lg:col-span-5" : ""}`}>
         <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">
           <span className="text-accent-ink">{String(index + 1).padStart(2, "0")}</span>
           <span>{project.type}</span>
@@ -216,7 +216,7 @@ export default function Projects() {
       <div className="wrap">
         <SectionHeader id="projects-title" index="03" label={ui.projects.label} title={ui.projects.title} text={ui.projects.text} />
 
-        <div className="grid gap-x-8 gap-y-20 md:grid-cols-2 md:gap-y-24">
+        <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2 md:gap-y-24">
           {projects.map((project, i) => (
             <ProjectCard key={project.slug} project={project} index={i} featured={i === 0} />
           ))}

@@ -129,10 +129,11 @@ export default function OrvexDemo() {
         }}
       />
 
+      <div className="orvex-u absolute inset-0">
       {/* Left: name, status, tagline */}
-      <div className="absolute top-1/2 left-[6%] w-[50%] -translate-y-1/2">
-        <span className="inline-flex items-center gap-[1cqw] rounded-full border border-white/15 bg-white/10 px-[1.6cqw] py-[0.6cqw] text-[1.6cqw] tracking-[0.08em] uppercase">
-          <span className="relative grid h-[1.2cqw] w-[1.2cqw] place-items-center">
+      <div className="orvex-left absolute top-1/2 left-[6%] w-[50%] -translate-y-1/2">
+        <span className="inline-flex items-center gap-[calc(var(--u)*1)] rounded-full border border-white/15 bg-white/10 px-[calc(var(--u)*1.6)] py-[calc(var(--u)*0.6)] text-[calc(var(--u)*1.6)] tracking-[0.08em] uppercase">
+          <span className="relative grid h-[calc(var(--u)*1.2)] w-[calc(var(--u)*1.2)] place-items-center">
             {!reduce && (
               <motion.span
                 className="absolute inset-0 rounded-full border border-[#ffc95c]"
@@ -140,21 +141,21 @@ export default function OrvexDemo() {
                 transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
               />
             )}
-            <span className="h-full w-full rounded-full bg-[#ffc95c] shadow-[0_0_1.5cqw_#ffc95c]" />
+            <span className="h-full w-full rounded-full bg-[#ffc95c] shadow-[0_0_calc(var(--u)*1.5)_#ffc95c]" />
           </span>
           {t.badge}
         </span>
-        <p className="mt-[2.5cqw] bg-[linear-gradient(90deg,#fff,#b9a7ff_55%,#5fe0f5)] bg-clip-text text-[9.5cqw] leading-none font-extrabold tracking-[-0.04em] text-transparent">
+        <p className="mt-[calc(var(--u)*2.5)] bg-[linear-gradient(90deg,#fff,#b9a7ff_55%,#5fe0f5)] bg-clip-text text-[calc(var(--u)*9.5)] leading-none font-extrabold tracking-[-0.04em] text-transparent">
           ORVEX
         </p>
-        <p className="mt-[2cqw] text-[2.4cqw] leading-snug text-[#cfc8ff]">{t.tagline}</p>
+        <p className="orvex-tagline mt-[calc(var(--u)*2)] text-[calc(var(--u)*2.4)] leading-snug text-[#cfc8ff]">{t.tagline}</p>
         {/* Build panel: what is done and what is still being worked on */}
-        <div className="mt-[2.6cqw] rounded-[1.6cqw] border border-white/15 bg-black/25 p-[1.8cqw] backdrop-blur-sm">
-          <div className="flex items-baseline justify-between text-[1.5cqw]">
+        <div className="mt-[calc(var(--u)*2.6)] rounded-[calc(var(--u)*1.6)] border border-white/15 bg-black/25 p-[calc(var(--u)*1.8)] backdrop-blur-sm">
+          <div className="flex items-baseline justify-between text-[calc(var(--u)*1.5)]">
             <span className="tracking-[0.08em] text-[#cfc8ff] uppercase">{t.ready}</span>
             <span className="font-semibold text-[#c6f36a]">{t.stagesDone}</span>
           </div>
-          <div className="mt-[1cqw] h-[1.3cqw] overflow-hidden rounded-full bg-white/10">
+          <div className="mt-[calc(var(--u)*1)] h-[calc(var(--u)*1.3)] overflow-hidden rounded-full bg-white/10">
             <motion.div
               className="orvex-stripes h-full rounded-full bg-[linear-gradient(90deg,#8b6bff,#5fe0f5,#c6f36a)]"
               initial={{ width: reduce ? "80%" : "0%" }}
@@ -163,7 +164,7 @@ export default function OrvexDemo() {
               transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
             />
           </div>
-          <ul className="mt-[1.4cqw] flex flex-wrap gap-[0.8cqw] text-[1.45cqw]">
+          <ul className="mt-[calc(var(--u)*1.4)] flex flex-wrap gap-[calc(var(--u)*0.8)] text-[calc(var(--u)*1.45)]">
             {t.stages.map((stage, i) => (
               <motion.li
                 key={stage}
@@ -171,9 +172,9 @@ export default function OrvexDemo() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.4, delay: 0.5 + i * 0.35 }}
-                className="flex items-center gap-[0.6cqw] rounded-full border border-[#c6f36a]/30 bg-[#c6f36a]/10 py-[0.4cqw] pr-[1.1cqw] pl-[0.5cqw]"
+                className="flex items-center gap-[calc(var(--u)*0.6)] rounded-full border border-[#c6f36a]/30 bg-[#c6f36a]/10 py-[calc(var(--u)*0.4)] pr-[calc(var(--u)*1.1)] pl-[calc(var(--u)*0.5)]"
               >
-                <span className="grid h-[1.9cqw] w-[1.9cqw] place-items-center rounded-full bg-[#c6f36a] text-[1.2cqw] font-bold text-[#111310]">✓</span>
+                <span className="grid h-[calc(var(--u)*1.9)] w-[calc(var(--u)*1.9)] place-items-center rounded-full bg-[#c6f36a] text-[calc(var(--u)*1.2)] font-bold text-[#111310]">✓</span>
                 {stage}
               </motion.li>
             ))}
@@ -182,11 +183,11 @@ export default function OrvexDemo() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.4, delay: 0.5 + t.stages.length * 0.35 }}
-              className="flex items-center gap-[0.6cqw] rounded-full border border-dashed border-[#ffc95c]/60 bg-[#ffc95c]/10 py-[0.4cqw] pr-[1.1cqw] pl-[0.5cqw] text-[#ffe2a3]"
+              className="flex items-center gap-[calc(var(--u)*0.6)] rounded-full border border-dashed border-[#ffc95c]/60 bg-[#ffc95c]/10 py-[calc(var(--u)*0.4)] pr-[calc(var(--u)*1.1)] pl-[calc(var(--u)*0.5)] text-[#ffe2a3]"
             >
               <motion.span
                 aria-hidden="true"
-                className="h-[1.9cqw] w-[1.9cqw] rounded-full border-[0.3cqw] border-[#ffc95c] border-t-transparent"
+                className="h-[calc(var(--u)*1.9)] w-[calc(var(--u)*1.9)] rounded-full border-[calc(var(--u)*0.3)] border-[#ffc95c] border-t-transparent"
                 animate={reduce ? undefined : { rotate: 360 }}
                 transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
               />
@@ -197,32 +198,32 @@ export default function OrvexDemo() {
       </div>
 
       {/* Right: the phone with the chat */}
-      <div className="absolute top-[7%] right-[5%] bottom-[7%] flex w-[37%] flex-col rounded-[4cqw] border border-white/15 bg-[#17132f] p-[2cqw] shadow-[0_3cqw_8cqw_#000a,0_0_6cqw_#6b4dff55]">
-        <div className="flex items-center gap-[1.2cqw] border-b border-white/10 pb-[1.6cqw]">
-          <span className="grid h-[4.4cqw] w-[4.4cqw] place-items-center rounded-full bg-[conic-gradient(#8b6bff,#3fd2f0,#8b6bff)] text-[2cqw] font-extrabold">O</span>
+      <div className="orvex-phone absolute top-[7%] right-[5%] bottom-[7%] flex w-[37%] flex-col rounded-[calc(var(--u)*4)] border border-white/15 bg-[#17132f] p-[calc(var(--u)*2)] shadow-[0_calc(var(--u)*3)_calc(var(--u)*8)_#000a,0_0_calc(var(--u)*6)_#6b4dff55]">
+        <div className="flex items-center gap-[calc(var(--u)*1.2)] border-b border-white/10 pb-[calc(var(--u)*1.6)]">
+          <span className="grid h-[calc(var(--u)*4.4)] w-[calc(var(--u)*4.4)] place-items-center rounded-full bg-[conic-gradient(#8b6bff,#3fd2f0,#8b6bff)] text-[calc(var(--u)*2)] font-extrabold">O</span>
           <span className="leading-tight">
-            <b className="block text-[1.9cqw]">ORVEX</b>
-            <small className="text-[1.4cqw] text-[#8fe3f5]">{t.bot}</small>
+            <b className="block text-[calc(var(--u)*1.9)]">ORVEX</b>
+            <small className="text-[calc(var(--u)*1.4)] text-[#8fe3f5]">{t.bot}</small>
           </span>
         </div>
 
-        <div className="flex flex-1 flex-col justify-end gap-[1.3cqw] pt-[1.5cqw] text-[1.55cqw] leading-[1.5]">
+        <div className="flex flex-1 flex-col justify-end gap-[calc(var(--u)*1.3)] pt-[calc(var(--u)*1.5)] text-[calc(var(--u)*1.55)] leading-[1.5]">
           <AnimatePresence>
             {step >= 1 && (
               <motion.div
                 key="paid"
                 {...pop}
-                className="ml-auto max-w-[80%] rounded-[1.6cqw] rounded-br-[0.4cqw] bg-[linear-gradient(135deg,#6b4dff,#3a8bf0)] px-[1.6cqw] py-[1.1cqw]"
+                className="ml-auto max-w-[80%] rounded-[calc(var(--u)*1.6)] rounded-br-[calc(var(--u)*0.4)] bg-[linear-gradient(135deg,#6b4dff,#3a8bf0)] px-[calc(var(--u)*1.6)] py-[calc(var(--u)*1.1)]"
               >
                 {t.paid}
               </motion.div>
             )}
             {step === 2 && (
-              <motion.div key="typing" {...pop} className="flex w-fit gap-[0.6cqw] rounded-[1.6cqw] rounded-bl-[0.4cqw] bg-[#241e47] px-[1.8cqw] py-[1.4cqw]">
+              <motion.div key="typing" {...pop} className="flex w-fit gap-[calc(var(--u)*0.6)] rounded-[calc(var(--u)*1.6)] rounded-bl-[calc(var(--u)*0.4)] bg-[#241e47] px-[calc(var(--u)*1.8)] py-[calc(var(--u)*1.4)]">
                 {[0, 1, 2].map((i) => (
                   <motion.span
                     key={i}
-                    className="h-[0.9cqw] w-[0.9cqw] rounded-full bg-[#b9b2e6]"
+                    className="h-[calc(var(--u)*0.9)] w-[calc(var(--u)*0.9)] rounded-full bg-[#b9b2e6]"
                     animate={{ y: [0, -4, 0], opacity: [0.5, 1, 0.5] }}
                     transition={{ duration: 0.8, repeat: Infinity, delay: i * 0.15 }}
                   />
@@ -230,8 +231,8 @@ export default function OrvexDemo() {
               </motion.div>
             )}
             {step >= 3 && (
-              <motion.div key="ok" {...pop} className="max-w-[92%] rounded-[1.6cqw] rounded-bl-[0.4cqw] bg-[#241e47] px-[1.6cqw] py-[1.2cqw]">
-                <b className="mb-[0.4cqw] block text-[1.7cqw]">{t.title}</b>
+              <motion.div key="ok" {...pop} className="max-w-[92%] rounded-[calc(var(--u)*1.6)] rounded-bl-[calc(var(--u)*0.4)] bg-[#241e47] px-[calc(var(--u)*1.6)] py-[calc(var(--u)*1.2)]">
+                <b className="mb-[calc(var(--u)*0.4)] block text-[calc(var(--u)*1.7)]">{t.title}</b>
                 {t.sum}
                 <br />
                 {t.type}
@@ -247,13 +248,14 @@ export default function OrvexDemo() {
                   key={label}
                   {...pop}
                   transition={{ ...pop.transition, delay: i * 0.12 }}
-                  className="rounded-[1.2cqw] border border-white/15 bg-white/[0.07] py-[1.1cqw] text-center font-semibold"
+                  className="rounded-[calc(var(--u)*1.2)] border border-white/15 bg-white/[0.07] py-[calc(var(--u)*1.1)] text-center font-semibold"
                 >
                   {label}
                 </motion.div>
               ))}
           </AnimatePresence>
         </div>
+      </div>
       </div>
     </div>
   );

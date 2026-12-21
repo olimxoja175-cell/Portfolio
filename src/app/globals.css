@@ -71,6 +71,8 @@
 
 html {
   background: var(--bg);
+  /* Nothing may widen the page sideways on a phone. */
+  overflow-x: clip;
   scroll-behavior: smooth;
   scroll-padding-top: 5.5rem;
   -webkit-text-size-adjust: 100%;
@@ -330,5 +332,22 @@ body {
   .orvex-stripes,
   .orvex-shimmer {
     animation: none;
+  }
+}
+
+/* ORVEX demo sizing: one unit for everything; on a narrow card it grows and the phone steps aside */
+.orvex-u {
+  --u: 1cqw;
+}
+@container (max-width: 560px) {
+  .orvex-u {
+    --u: 1.8cqw;
+  }
+  .orvex-left {
+    width: 88%;
+  }
+  .orvex-phone,
+  .orvex-tagline {
+    display: none;
   }
 }
