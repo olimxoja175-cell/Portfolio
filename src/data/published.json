@@ -45,9 +45,9 @@
         "ru": "Мне 16 лет, я из Дангаринского района Ферганской области. Интерес к программированию начался с того, что я увидел по телевизору и в телефоне. В 2025 году я год учился frontend-разработке в учебном центре Pro Teach и продолжаю учиться сам дома."
       },
       {
-        "uz": "Hozir Upgrow kompaniyasida ishlayman, bu mening birinchi ish joyim. Ko‘proq veb-saytlar, Telegram botlar va HR loyihalar qilaman. Asosiy yo‘nalishim frontend; backend va PostgreSQL asoslaridan ham xabarim bor, ishda AI vositalaridan foydalanaman.",
-        "en": "Today I work at Upgrow, my first company. Mostly I build websites, Telegram bots and HR projects. My main direction is frontend; I also know the basics of backend and PostgreSQL, and I use AI tools in my work.",
-        "ru": "Сейчас я работаю в Upgrow, это моя первая компания. Чаще всего делаю сайты, Telegram-ботов и HR-проекты. Основное направление — frontend; также знаю основы backend и PostgreSQL и использую в работе AI-инструменты."
+        "uz": "Hozir Upgrow kompaniyasida ishlayman, bu mening birinchi ish joyim. Ko‘proq veb-saytlar, Telegram botlar va HR loyihalar qilaman. Asosiy yo‘nalishim frontend, lekin ma’lumotlar bazasi bilan ham ishlayman: PostgreSQL’da jadvallar tuzaman va SQL so‘rovlar yozaman. Ishda AI vositalaridan foydalanaman.",
+        "en": "Today I work at Upgrow, my first company. Mostly I build websites, Telegram bots and HR projects. My main direction is frontend, but I also work with databases: I design tables in PostgreSQL and write SQL queries. I use AI tools in my work.",
+        "ru": "Сейчас я работаю в Upgrow, это моя первая компания. Чаще всего делаю сайты, Telegram-ботов и HR-проекты. Основное направление — frontend, но я работаю и с базами данных: проектирую таблицы в PostgreSQL и пишу SQL-запросы. В работе использую AI-инструменты."
       }
     ],
     "philosophy": [],
@@ -136,6 +136,26 @@
         },
         {
           "name": "Sass"
+        }
+      ]
+    },
+    {
+      "title": {
+        "uz": "Ma’lumotlar bazasi",
+        "en": "Databases",
+        "ru": "Базы данных"
+      },
+      "summary": {
+        "uz": "Ma’lumotlar qayerda va qanday saqlanadi.",
+        "en": "Where and how the data is stored.",
+        "ru": "Где и как хранятся данные."
+      },
+      "skills": [
+        {
+          "name": "PostgreSQL"
+        },
+        {
+          "name": "SQL"
         }
       ]
     },
