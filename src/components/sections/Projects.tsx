@@ -9,6 +9,7 @@ import { buttonClass, ButtonIcon, ExternalLink } from "@/components/ui/Button";
 import { GithubIcon } from "@/components/ui/icons";
 import { EASE } from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
+import { Tilt } from "@/components/ui/Effects";
 
 const hostname = (url: string) => {
   try {
@@ -86,9 +87,17 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
       transition={{ duration: 0.9, ease: EASE, delay: featured ? 0 : (index % 2) * 0.1 }}
       className={`group grid gap-7 ${featured ? "md:col-span-2 lg:grid-cols-12 lg:items-center lg:gap-12" : ""}`}
     >
-      <div className={`transition-transform duration-700 ease-(--ease-out-expo) group-hover:-translate-y-1 ${featured ? "lg:col-span-7" : ""}`}>
-        <Preview project={project} featured={featured} />
-      </div>
+      <motion.div
+        initial={{ clipPath: "inset(18% 10% 18% 10% round 28px)", scale: 0.94 }}
+        whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)", scale: 1 }}
+        viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+        transition={{ duration: 1.3, ease: EASE }}
+        className={featured ? "lg:col-span-7" : ""}
+      >
+        <Tilt>
+          <Preview project={project} featured={featured} />
+        </Tilt>
+      </motion.div>
 
       <div className={featured ? "lg:col-span-5" : ""}>
         <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1">

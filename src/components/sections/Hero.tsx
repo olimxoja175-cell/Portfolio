@@ -7,6 +7,7 @@ import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
 import { splitAccent } from "@/components/ui/Accent";
 import { buttonClass, ButtonIcon } from "@/components/ui/Button";
+import { Magnetic } from "@/components/ui/Effects";
 import { EASE } from "@/components/ui/Reveal";
 
 /** Time in the developer's own time zone, ticking each minute. Empty until mounted. */
@@ -103,9 +104,9 @@ export default function Hero() {
               <span key={i} className="inline-block overflow-hidden pb-[0.08em] align-bottom">
                 <motion.span
                   className={`inline-block ${accent ? "text-accent-ink" : ""}`}
-                  initial={{ y: "105%" }}
-                  animate={{ y: 0 }}
-                  transition={{ duration: 1, ease: EASE, delay: 0.35 + i * 0.06 }}
+                  initial={{ y: "105%", rotate: 4, opacity: 0, filter: "blur(10px)" }}
+                  animate={{ y: 0, rotate: 0, opacity: 1, filter: "blur(0px)" }}
+                  transition={{ duration: 1.1, ease: EASE, delay: 0.35 + i * 0.08 }}
                 >
                   {word}
                 </motion.span>
@@ -119,18 +120,22 @@ export default function Hero() {
           <motion.div {...rise(0.8)} className="md:col-span-6">
             <p className="max-w-[46ch] text-[1.075rem] leading-relaxed text-pretty text-muted md:text-lg">{profile.intro}</p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <Link href={`/${locale}#projects`} className={buttonClass("primary")}>
-                {ui.hero.explore}
-                <ButtonIcon direction="down">
-                  <ArrowDown size={17} aria-hidden="true" />
-                </ButtonIcon>
-              </Link>
-              <Link href={`/${locale}#contact`} className={buttonClass("ghost")}>
-                {ui.hero.contact}
-                <ButtonIcon>
-                  <ArrowUpRight size={17} aria-hidden="true" />
-                </ButtonIcon>
-              </Link>
+              <Magnetic>
+                <Link href={`/${locale}#projects`} className={buttonClass("primary")}>
+                  {ui.hero.explore}
+                  <ButtonIcon direction="down">
+                    <ArrowDown size={17} aria-hidden="true" />
+                  </ButtonIcon>
+                </Link>
+              </Magnetic>
+              <Magnetic>
+                <Link href={`/${locale}#contact`} className={buttonClass("ghost")}>
+                  {ui.hero.contact}
+                  <ButtonIcon>
+                    <ArrowUpRight size={17} aria-hidden="true" />
+                  </ButtonIcon>
+                </Link>
+              </Magnetic>
             </div>
           </motion.div>
 

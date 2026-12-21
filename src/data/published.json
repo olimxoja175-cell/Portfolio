@@ -24,7 +24,7 @@
       "en": "Open to new projects and offers",
       "ru": "Открыт к новым проектам и предложениям"
     },
-    "portrait": "/media/profile/portret-2.png",
+    "portrait": "/media/profile/portret-3.jpg",
     "cv": {
       "uz": "/media/cv/cv-uz.pdf",
       "en": "/media/cv/cv-en.pdf",
@@ -117,19 +117,19 @@
     ],
     "softSkills": [
       {
-        "uz": "",
-        "en": "",
-        "ru": ""
+        "uz": "Jamoada ishlash",
+        "en": "Teamwork",
+        "ru": "Работа в команде"
       },
       {
-        "uz": "",
-        "en": "",
-        "ru": ""
+        "uz": "Mas’uliyat",
+        "en": "Responsibility",
+        "ru": "Ответственность"
       },
       {
-        "uz": "",
-        "en": "",
-        "ru": ""
+        "uz": "Tez va mustaqil o‘rganish",
+        "en": "Learning fast and on my own",
+        "ru": "Быстрое самообучение"
       }
     ]
   },
@@ -251,6 +251,9 @@
             "en": "Telegram bots",
             "ru": "Telegram-боты"
           }
+        },
+        {
+          "name": "Eskiz SMS API"
         }
       ]
     }

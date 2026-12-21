@@ -185,3 +185,31 @@ body {
 :root:not([data-theme="light"]) .when-light {
   display: none;
 }
+
+/* ── Motion extras ────────────────────────────────────────────────────── */
+
+/* Endless sideways band of tech names; the content is doubled, so -50% loops seamlessly. */
+.marquee {
+  animation: marquee 38s linear infinite;
+}
+.marquee:hover {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* Hollow letters for every second word in the band */
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--muted);
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+}

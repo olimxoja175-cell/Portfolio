@@ -1,6 +1,9 @@
 "use client";
 
 import Image from "next/image";
+import { motion } from "framer-motion";
+import { Tilt } from "@/components/ui/Effects";
+import { EASE } from "@/components/ui/Reveal";
 import { MapPin } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
 import Accent from "@/components/ui/Accent";
@@ -30,14 +33,28 @@ export default function About() {
   return (
     <section id="about" aria-labelledby="about-title" className="section">
       <div className="wrap">
-        <SectionHeader id="about-title" index="01" label={ui.about.label} title={about.statement} />
+        <SectionHeader id="about-title" index="01" label={ui.about.label} title={about.statement} wide />
 
         <div className="grid gap-12 md:grid-cols-12 md:gap-8">
           {/* Portrait */}
-          <Reveal className="md:col-span-5">
+          <motion.div
+            className="self-start md:sticky md:top-28 md:col-span-5"
+            initial={{ clipPath: "inset(100% 0% 0% 0% round 16px)" }}
+            whileInView={{ clipPath: "inset(0% 0% 0% 0% round 16px)" }}
+            viewport={{ once: true, margin: "0px 0px -15% 0px" }}
+            transition={{ duration: 1.4, ease: EASE }}
+          >
+            <Tilt max={5}>
             <figure className="relative">
               <div className="card relative aspect-[4/5] overflow-hidden rounded-2xl bg-bg-2">
                 {profile.portrait ? (
+                  <motion.div
+                    className="absolute inset-0"
+                    initial={{ scale: 1.18 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 1.8, ease: EASE }}
+                  >
                   <Image
                     src={profile.portrait}
                     alt={ui.about.portraitAlt.replace("{name}", fullName)}
@@ -46,6 +63,7 @@ export default function About() {
                     unoptimized={profile.portrait.includes("/media/")}
                     className="object-cover object-top"
                   />
+                  </motion.div>
                 ) : (
                   <div className="grid h-full place-items-center text-[7rem] font-semibold tracking-[-0.06em] text-line-strong" aria-hidden="true">
                     {initials}
@@ -58,7 +76,8 @@ export default function About() {
                 {profile.location}
               </figcaption>
             </figure>
-          </Reveal>
+          </Tilt>
+          </motion.div>
 
           {/* Story */}
           <div className="md:col-span-6 md:col-start-7">
@@ -92,7 +111,7 @@ export default function About() {
               </Reveal>
             )}
 
-            <Reveal delay={0.1} className="mt-14 grid gap-10 border-t border-line pt-10 sm:grid-cols-2">
+            <Reveal delay={0.1} className="mt-12 grid gap-10 sm:grid-cols-2">
               <TagList title={ui.about.interests} items={about.interests} />
               <TagList title={ui.about.softSkills} items={about.softSkills} />
             </Reveal>

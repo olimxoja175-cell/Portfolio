@@ -125,7 +125,7 @@ export default function Experience() {
                 {entry.summary && <p className="mt-4 max-w-[60ch] text-pretty">{entry.summary}</p>}
 
                 {lists.length > 0 && (
-                  <div className="mt-6 grid gap-6 sm:grid-cols-2">
+                  <div className={`mt-6 grid gap-6 ${lists.length > 1 ? "sm:grid-cols-2" : "max-w-[70ch]"}`}>
                     {lists.map((list) => (
                       <div key={list.title}>
                         <h4 className="eyebrow mb-3 text-[0.68rem]">{list.title}</h4>

@@ -4,11 +4,15 @@ import Experience from "@/components/sections/Experience";
 import Hero from "@/components/sections/Hero";
 import Projects from "@/components/sections/Projects";
 import Skills from "@/components/sections/Skills";
+import { CursorGlow, ScrollProgress, TechBand } from "@/components/ui/Effects";
 
 export default function Home() {
   return (
     <>
+      <ScrollProgress />
+      <CursorGlow />
       <Hero />
+      <TechBand />
       <About />
       <Skills />
       <Projects />
