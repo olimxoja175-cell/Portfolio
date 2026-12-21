@@ -24,7 +24,7 @@ export function ScrollProgress() {
   return <motion.div aria-hidden="true" style={{ scaleX }} className="fixed inset-x-0 top-0 z-[60] h-[3px] origin-left bg-accent" />;
 }
 
-/** A soft light that follows the mouse across the whole page. */
+/** Around the mouse the background grid lights up in the accent colour, like a torch on graph paper. */
 export function CursorGlow() {
   const fine = useFinePointer();
   const reduce = useReducedMotion();
@@ -32,7 +32,7 @@ export function CursorGlow() {
   const y = useMotionValue(-1000);
   const sx = useSpring(x, { stiffness: 120, damping: 22, mass: 0.6 });
   const sy = useSpring(y, { stiffness: 120, damping: 22, mass: 0.6 });
-  const background = useMotionTemplate`radial-gradient(520px circle at ${sx}px ${sy}px, var(--glow), transparent 70%)`;
+  const mask = useMotionTemplate`radial-gradient(240px circle at ${sx}px ${sy}px, black, transparent 75%)`;
 
   useEffect(() => {
     if (!fine || reduce) return;
@@ -45,7 +45,7 @@ export function CursorGlow() {
   }, [fine, reduce, x, y]);
 
   if (!fine || reduce) return null;
-  return <motion.div aria-hidden="true" style={{ background }} className="pointer-events-none fixed inset-0 z-[1]" />;
+  return <motion.div aria-hidden="true" style={{ maskImage: mask, WebkitMaskImage: mask }} className="grid-lit pointer-events-none fixed inset-0 -z-10" />;
 }
 
 /** Pulls its content gently toward the mouse, and lets go with a spring. */

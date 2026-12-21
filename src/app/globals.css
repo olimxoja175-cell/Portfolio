@@ -83,7 +83,7 @@ html {
 }
 
 body {
-  background: var(--bg);
+  /* No background here: html paints it, so the mouse light (z-index -10) can show behind the content. */
   color: var(--fg);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -135,6 +135,14 @@ body {
   background-image:
     linear-gradient(to right, var(--grid) 1px, transparent 1px),
     linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Accent grid shown only around the mouse (see CursorGlow) */
+.grid-lit {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--accent) 35%, transparent) 1px, transparent 1px);
   background-size: 64px 64px;
 }
 

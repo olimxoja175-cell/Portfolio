@@ -22,3 +22,8 @@ try {
     Remove-Item "$root\logs\maintenance" -ErrorAction SilentlyContinue
 }
 & "$PSScriptRoot\start.ps1"
+# The build can bring back a stale copy of the admin content; ask the site to drop it.
+Start-Sleep -Seconds 3
+Push-Location "$root\backend"
+& .venv\Scripts\python.exe manage.py shell -c "from portfolio.signals import _ping; _ping()" | Out-Null
+Pop-Location

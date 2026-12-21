@@ -117,19 +117,39 @@
     ],
     "softSkills": [
       {
+        "uz": "Mas’uliyatli",
+        "en": "Responsible",
+        "ru": "Ответственный"
+      },
+      {
+        "uz": "Tez o‘rganaman",
+        "en": "Fast learner",
+        "ru": "Быстро учусь"
+      },
+      {
+        "uz": "Muammoni o‘zim hal qilaman",
+        "en": "Solve problems on my own",
+        "ru": "Сам решаю проблемы"
+      },
+      {
+        "uz": "Detallarga e’tiborli",
+        "en": "Attention to detail",
+        "ru": "Внимание к деталям"
+      },
+      {
         "uz": "Jamoada ishlash",
         "en": "Teamwork",
         "ru": "Работа в команде"
       },
       {
-        "uz": "Mas’uliyat",
-        "en": "Responsibility",
-        "ru": "Ответственность"
+        "uz": "Mijozni tushunish",
+        "en": "Understanding the client",
+        "ru": "Понимаю клиента"
       },
       {
-        "uz": "Tez va mustaqil o‘rganish",
-        "en": "Learning fast and on my own",
-        "ru": "Быстрое самообучение"
+        "uz": "Ko‘p kitob o‘qiyman",
+        "en": "I read a lot of books",
+        "ru": "Много читаю"
       }
     ]
   },

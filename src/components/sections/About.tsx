@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import { motion } from "framer-motion";
-import { Tilt } from "@/components/ui/Effects";
 import { EASE } from "@/components/ui/Reveal";
 import { MapPin } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
@@ -44,8 +43,7 @@ export default function About() {
             viewport={{ once: true, margin: "0px 0px -15% 0px" }}
             transition={{ duration: 1.4, ease: EASE }}
           >
-            <Tilt max={5}>
-            <figure className="relative">
+            <figure className="group relative">
               <div className="card relative aspect-[4/5] overflow-hidden rounded-2xl bg-bg-2">
                 {profile.portrait ? (
                   <motion.div
@@ -61,7 +59,7 @@ export default function About() {
                     fill
                     sizes="(min-width: 768px) 40vw, 100vw"
                     unoptimized={profile.portrait.includes("/media/")}
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.04]"
                   />
                   </motion.div>
                 ) : (
@@ -76,7 +74,6 @@ export default function About() {
                 {profile.location}
               </figcaption>
             </figure>
-          </Tilt>
           </motion.div>
 
           {/* Story */}
