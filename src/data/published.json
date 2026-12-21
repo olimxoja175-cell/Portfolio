@@ -687,13 +687,34 @@
       },
       "period": "2025",
       "note": {
-        "uz": "Bir yillik kurs. Frontend asoslarini shu yerda o‘rgandim va kursdan keyin ham mustaqil o‘qishda davom etdim.",
-        "en": "A one-year course. I learned the basics of frontend here and kept studying on my own after it ended.",
-        "ru": "Годовой курс. Здесь я освоил основы frontend и после окончания продолжил учиться самостоятельно."
+        "uz": "Bir yillik kursni muvaffaqiyatli tamomlab, sertifikat oldim. Ustozim: Nodirbek Toshpulatov. Kursdan keyin ham mustaqil o‘qishda davom etyapman.",
+        "en": "I successfully completed the one-year course and received a certificate. My teacher was Nodirbek Toshpulatov. I have kept studying on my own since.",
+        "ru": "Успешно окончил годовой курс и получил сертификат. Мой преподаватель — Нодирбек Тошпулатов. После курса продолжаю учиться самостоятельно."
       }
     }
   ],
-  "certifications": [],
+  "certifications": [
+    {
+      "title": {
+        "uz": "Frontend dasturlash sertifikati",
+        "en": "Frontend Development Certificate",
+        "ru": "Сертификат по frontend-разработке"
+      },
+      "place": {
+        "uz": "Pro Teach o‘quv markazi",
+        "en": "Pro Teach learning centre",
+        "ru": "Учебный центр Pro Teach"
+      },
+      "period": "2025",
+      "note": {
+        "uz": "Ustoz: Nodirbek Toshpulatov.",
+        "en": "Teacher: Nodirbek Toshpulatov.",
+        "ru": "Преподаватель: Нодирбек Тошпулатов."
+      },
+      "image": "",
+      "link": ""
+    }
+  ],
   "achievements": [],
   "contact": {
     "heading": {
