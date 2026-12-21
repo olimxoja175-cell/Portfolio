@@ -102,7 +102,7 @@ export const ui = {
     ),
     stats: [
       { value: "40+", label: t("projects delivered", "yakunlangan loyiha", "завершённых проектов") },
-      { value: "15", label: t("specialists on the team", "mutaxassisdan iborat jamoa", "специалистов в команде") },
+      { value: "15", label: t("specialists", "mutaxassis jamoada", "специалистов") },
       { value: "3", label: t("countries it works in", "davlatda faoliyat", "страны работы") },
     ],
     source: t("Company figures, from upgrow.uz", "Kompaniya raqamlari upgrow.uz saytidan olingan", "Данные компании с сайта upgrow.uz"),
