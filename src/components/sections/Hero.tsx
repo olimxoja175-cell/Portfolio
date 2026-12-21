@@ -6,7 +6,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion
 import { ArrowDown, ArrowUpRight } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
 import { splitAccent } from "@/components/ui/Accent";
-import { buttonClass, ButtonIcon } from "@/components/ui/Button";
+import { buttonClass, ButtonIcon, ExternalLink } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Effects";
 import { EASE } from "@/components/ui/Reveal";
 
@@ -45,7 +45,25 @@ export default function Hero() {
   const meta = [
     { label: ui.hero.location, value: profile.location },
     { label: ui.hero.localTime, value: time || "—" },
-    ...(current ? [{ label: ui.hero.now, value: `${current.role} @ ${current.company}` }] : []),
+    ...(current
+      ? [
+          {
+            label: ui.hero.now,
+            value: (
+              <>
+                {current.role} @{" "}
+                {current.website ? (
+                  <ExternalLink href={current.website} className="text-accent-ink underline decoration-accent/40 underline-offset-4 transition-colors hover:decoration-accent">
+                    {current.company}
+                  </ExternalLink>
+                ) : (
+                  current.company
+                )}
+              </>
+            ),
+          },
+        ]
+      : []),
   ];
 
   return (

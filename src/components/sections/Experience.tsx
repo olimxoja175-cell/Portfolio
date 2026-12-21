@@ -18,6 +18,8 @@ type Entry = {
   lists: { title: string; items: string[] }[];
   tech: string[];
   link?: string;
+  /** Company website, shown next to the place. */
+  site?: string;
 };
 
 const ICONS: Record<Kind, LucideIcon> = {
@@ -42,6 +44,7 @@ function useEntries(): Entry[] {
         { title: ui.experience.results, items: item.achievements },
       ],
       tech: item.tech,
+      site: item.website,
     })),
     ...education.map((item) => ({
       kind: "education" as const,
@@ -121,7 +124,20 @@ export default function Experience() {
                   {ui.experience.kinds[entry.kind]}
                 </p>
                 <h3 className="text-[1.5rem] leading-tight font-semibold tracking-[-0.03em]">{entry.title}</h3>
-                {entry.place && <p className="mt-1 text-muted">{entry.place}</p>}
+                {entry.place && (
+                  <p className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1 text-muted">
+                    {entry.place}
+                    {entry.site && (
+                      <ExternalLink
+                        href={entry.site}
+                        className="group inline-flex items-center gap-1 rounded-full border border-line-strong px-2.5 py-0.5 font-mono text-[0.75rem] text-accent-ink transition-colors hover:border-accent"
+                      >
+                        {entry.site.replace(/^https?:\/\/(www\.)?/, "").replace(/\/$/, "")}
+                        <ArrowUpRight size={13} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                      </ExternalLink>
+                    )}
+                  </p>
+                )}
                 {entry.summary && <p className="mt-4 max-w-[60ch] text-pretty">{entry.summary}</p>}
 
                 {lists.length > 0 && (

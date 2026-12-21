@@ -146,7 +146,7 @@ class ExperienceAdmin(admin.ModelAdmin):
     inlines = [DutyInline, ResultInline]
     list_display = ["company_uz", "role_uz", "period_uz", "order"]
     list_editable = ["order"]
-    fields = [row("company"), row("role"), row("period"), row("location"), *stack("summary"), "tech", "order"]
+    fields = [row("company"), "website", row("role"), row("period"), row("location"), *stack("summary"), "tech", "order"]
 
 
 # ── Projects ────────────────────────────────────────────────────────────

@@ -30,6 +30,8 @@ export type SkillCategory<S = string> = {
 
 export type Experience<S = string> = {
   company: S;
+  /** The company's own site, linked from its name. */
+  website?: string;
   role: S;
   period: S;
   location?: S;

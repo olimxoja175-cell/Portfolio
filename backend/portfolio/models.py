@@ -160,6 +160,7 @@ class Skill(Ordered):
 
 class Experience(Ordered):
     tr(locals(), "company", "Kompaniya")
+    website = models.URLField("Kompaniya sayti", blank=True, help_text="Masalan: https://upgrow.uz")
     tr(locals(), "role", "Lavozim")
     tr(locals(), "period", "Davr")
     tr(locals(), "location", "Joy", required=False)

@@ -76,6 +76,7 @@ def content(request):
         "experience": [
             {
                 "company": L(job, "company"),
+                **({"website": job.website} if job.website else {}),
                 "role": L(job, "role"),
                 "period": L(job, "period"),
                 **({"location": L(job, "location")} if job.location_uz else {}),
