@@ -30,9 +30,9 @@ export const ui = {
 
   hero: {
     headline: t(
-      "Building digital experiences that *matter.*",
-      "Mazmunli raqamli *tajribalar* yarataman.",
-      "Создаю цифровой опыт, который *важен.*",
+      "I build the *systems* businesses use every day.",
+      "Biznes har kuni foydalanadigan *tizimlarni* yarataman.",
+      "Создаю *системы*, которыми бизнес пользуется каждый день.",
     ),
     hello: t("Hi, I’m", "Salom, men", "Привет, я"),
     explore: t("Explore projects", "Loyihalarni ko‘rish", "Смотреть проекты"),
@@ -57,9 +57,9 @@ export const ui = {
     label: t("Skills", "Ko‘nikmalar", "Навыки"),
     title: t("Tools I *build* with.", "*Ishlatadigan* texnologiyalarim.", "Технологии, с которыми я *работаю.*"),
     text: t(
-      "The languages, frameworks and tools I use every day to turn ideas into working interfaces.",
-      "G‘oyani ishlaydigan interfeysga aylantirish uchun har kuni ishlatadigan tillar, freymvorklar va vositalar.",
-      "Языки, фреймворки и инструменты, которыми я каждый день превращаю идеи в рабочие интерфейсы.",
+      "The languages, frameworks and tools I use every day to turn an idea into a working product.",
+      "G‘oyani ishlaydigan mahsulotga aylantirish uchun har kuni foydalanadigan tillar, freymvorklar va vositalarim.",
+      "Языки, фреймворки и инструменты, с помощью которых я каждый день превращаю идею в работающий продукт.",
     ),
   },
 
@@ -67,9 +67,9 @@ export const ui = {
     label: t("Projects", "Loyihalar", "Проекты"),
     title: t("Selected *projects.*", "Tanlangan *loyihalar.*", "Избранные *проекты.*"),
     text: t(
-      "Real projects for real users: a SaaS platform, an online store and Telegram bots.",
-      "Haqiqiy foydalanuvchilar uchun qilingan ishlar: SaaS platforma, onlayn do‘kon va Telegram botlar.",
-      "Реальные проекты для реальных пользователей: SaaS-платформа, интернет-магазин и Telegram-боты.",
+      "Projects made for real users: a SaaS platform, an online store and Telegram bots. Each one solves a specific problem.",
+      "Haqiqiy foydalanuvchilar uchun qilingan ishlarim: SaaS platforma, onlayn do‘kon va Telegram botlar. Har biri aniq bir muammoni hal qiladi.",
+      "Проекты для реальных пользователей: SaaS-платформа, интернет-магазин и Telegram-боты. Каждый решает конкретную задачу.",
     ),
     live: t("Live demo", "Jonli demo", "Демо"),
     code: t("Source", "Kod", "Код"),
@@ -78,9 +78,9 @@ export const ui = {
     preview: t("Preview of {name}", "{name} ko‘rinishi", "Превью: {name}"),
     small: t("Smaller work", "Kichik ishlar", "Небольшие работы"),
     smallText: t(
-      "Early websites from my first year of learning.",
-      "O‘qishning birinchi yilida qilgan dastlabki saytlarim.",
-      "Первые сайты, сделанные в первый год обучения.",
+      "My first websites from the year I studied. This is where my path began.",
+      "O‘qish yilimda yaratgan dastlabki saytlarim. Yo‘lim aynan shulardan boshlangan.",
+      "Мои первые сайты, сделанные в год учёбы. Именно с них начался мой путь.",
     ),
   },
 
@@ -88,9 +88,9 @@ export const ui = {
     label: t("Experience", "Tajriba", "Опыт"),
     title: t("Experience & *learning.*", "Tajriba va *ta’lim.*", "Опыт и *обучение.*"),
     text: t(
-      "Where I work, where I studied and what I have achieved along the way.",
-      "Qayerda ishlayman, qayerda o‘qiganman va yo‘l-yo‘lakay nimalarga erishganman.",
-      "Где я работаю, где учился и чего добился на этом пути.",
+      "Where I work, where I studied and what I have learned along the way.",
+      "Qayerda ishlayman, qayerda tahsil olganman va bu yo‘lda nimalarni o‘rgandim.",
+      "Где я работаю, где учился и чему научился на этом пути.",
     ),
     kinds: {
       work: t("Work", "Ish", "Работа"),

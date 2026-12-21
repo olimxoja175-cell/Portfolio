@@ -2,7 +2,6 @@
 
 import { useSyncExternalStore } from "react";
 import Link from "next/link";
-import { ArrowUp } from "lucide-react";
 import { useContent } from "@/components/LocaleProvider";
 import { Logo } from "@/components/Navbar";
 import { ExternalLink } from "@/components/ui/Button";
@@ -17,21 +16,15 @@ export default function Footer() {
   const year = useSyncExternalStore(noop, currentYear, () => "");
   const socials = useContactLinks().filter((link) => link.href.startsWith("http"));
 
-  const toTop = () => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" });
-    document.getElementById("main")?.focus({ preventScroll: true });
-  };
-
   return (
     <footer className="border-t border-line">
       <div className="wrap grid gap-10 py-14 md:grid-cols-12 md:items-start">
-        <div className="md:col-span-4">
+        <div className="md:col-span-5">
           <Logo />
           <p className="mt-4 max-w-[30ch] text-[0.9rem] text-muted">{ui.footer.built.replace("{name}", fullName)}</p>
         </div>
 
-        <nav aria-label={ui.header.main} className="md:col-span-3">
+        <nav aria-label={ui.header.main} className="md:col-span-4">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2.5 text-[0.92rem] md:grid-cols-1">
             {nav.map((item) => (
               <li key={item.href}>
@@ -43,7 +36,7 @@ export default function Footer() {
           </ul>
         </nav>
 
-        <ul className="flex flex-wrap gap-2 md:col-span-3">
+        <ul className="flex flex-wrap gap-2 md:col-span-3 md:justify-end">
           {socials.map((link) => (
             <li key={link.label}>
               <ExternalLink
@@ -57,18 +50,6 @@ export default function Footer() {
           ))}
         </ul>
 
-        <div className="md:col-span-2 md:justify-self-end">
-          <button
-            type="button"
-            onClick={toTop}
-            className="group inline-flex items-center gap-3 text-[0.9rem] text-muted transition-colors hover:text-fg"
-          >
-            {ui.footer.backToTop}
-            <span className="grid h-10 w-10 place-items-center rounded-full bg-accent text-on-accent transition-transform duration-300 ease-(--ease-out-expo) group-hover:-translate-y-1">
-              <ArrowUp size={17} aria-hidden="true" />
-            </span>
-          </button>
-        </div>
       </div>
 
       <div className="border-t border-line">

@@ -8,9 +8,9 @@
       "ru": "Frontend-разработчик"
     },
     "intro": {
-      "uz": "Biznes uchun veb-saytlar, Telegram botlar va boshqaruv tizimlarini quraman: interfeysdan tortib bazagacha. Hozir Upgrow jamoasida ishlayman.",
-      "en": "I build websites, Telegram bots and management systems for businesses, from the interface down to the database. Right now I work in the Upgrow team.",
-      "ru": "Создаю сайты, Telegram-ботов и системы управления для бизнеса: от интерфейса до базы данных. Сейчас работаю в команде Upgrow."
+      "uz": "Biznes uchun zamonaviy veb-saytlar, Telegram botlar va boshqaruv tizimlarini yarataman. Har bir loyihani foydalanuvchi uchun qulay, tez va ishonchli qilishga harakat qilaman. Hozir Upgrow jamoasida frontend dasturchi bo‘lib ishlayman.",
+      "en": "I build modern websites, Telegram bots and management systems for businesses. I work to make every project easy to use, fast and reliable. Right now I am a frontend developer in the Upgrow team.",
+      "ru": "Создаю современные сайты, Telegram-ботов и системы управления для бизнеса. Стараюсь, чтобы каждый проект был удобным, быстрым и надёжным. Сейчас работаю frontend-разработчиком в команде Upgrow."
     },
     "location": {
       "uz": "Farg‘ona viloyati, O‘zbekiston",
@@ -20,9 +20,9 @@
     "timeZone": "Asia/Tashkent",
     "available": true,
     "availabilityText": {
-      "uz": "Hamkorlikka ochiqman",
-      "en": "Open to collaboration",
-      "ru": "Открыт к сотрудничеству"
+      "uz": "Yangi loyiha va takliflarga ochiqman",
+      "en": "Open to new projects and offers",
+      "ru": "Открыт к новым проектам и предложениям"
     },
     "portrait": "/media/profile/portret-2.png",
     "cv": {
@@ -34,23 +34,65 @@
   },
   "about": {
     "statement": {
-      "uz": "Dasturlashni birinchi marta *televizor* va telefonda ko‘rganman. Endi sayt va botlarni o‘zim yarataman.",
-      "en": "I first saw programming on a *TV* and a phone screen. Now I build websites and bots myself.",
-      "ru": "Впервые я увидел программирование по *телевизору* и в телефоне. Теперь сам создаю сайты и ботов."
+      "uz": "Dasturlashni ilk bor *televizor* ekranida ko‘rib qiziqqanman. Bugun esa men yaratgan saytlar va botlardan haqiqiy odamlar foydalanmoqda.",
+      "en": "I first got curious about programming on a *TV* screen. Today real people use the websites and bots I build.",
+      "ru": "Впервые я заинтересовался программированием, увидев его по *телевизору*. Сегодня сайтами и ботами, которые я создаю, пользуются реальные люди."
     },
     "paragraphs": [
       {
-        "uz": "Yoshim 16 da, Farg‘ona viloyatining Dang‘ara tumanidanman. Dasturlashga qiziqishim televizor va telefonda ko‘rganlarimdan boshlangan. 2025-yilda Pro Teach o‘quv markazida bir yil frontend yo‘nalishida o‘qidim, uyda ham mustaqil o‘rganishda davom etaman.",
-        "en": "I am 16 and I come from the Dangara district of the Fergana region. My interest in programming started with what I saw on TV and on a phone. In 2025 I studied frontend development for a year at the Pro Teach learning centre, and I keep learning on my own at home.",
-        "ru": "Мне 16 лет, я из Дангаринского района Ферганской области. Интерес к программированию начался с того, что я увидел по телевизору и в телефоне. В 2025 году я год учился frontend-разработке в учебном центре Pro Teach и продолжаю учиться сам дома."
+        "uz": "Yoshim 16 da, Farg‘ona viloyatining Dang‘ara tumanidanman. Dasturlashga qiziqishim televizor va telefonda ko‘rganlarimdan boshlangan va tez orada jiddiy maqsadga aylandi. 2025-yilda Pro Teach o‘quv markazida bir yil frontend yo‘nalishida tahsil oldim va bugun ham har kuni mustaqil o‘rganishda davom etaman.",
+        "en": "I am 16 and I come from the Dangara district of the Fergana region. My interest in programming started with what I saw on TV and on a phone, and it soon became a serious goal. In 2025 I studied frontend development for a year at the Pro Teach learning centre, and I still keep learning on my own every day.",
+        "ru": "Мне 16 лет, я из Дангаринского района Ферганской области. Интерес к программированию начался с того, что я увидел по телевизору и в телефоне, и вскоре стал серьёзной целью. В 2025 году я год учился frontend-разработке в учебном центре Pro Teach и до сих пор каждый день продолжаю учиться сам."
       },
       {
-        "uz": "Hozir Upgrow kompaniyasida ishlayman, bu mening birinchi ish joyim. Ko‘proq veb-saytlar, Telegram botlar va HR loyihalar qilaman. Asosiy yo‘nalishim frontend, lekin ma’lumotlar bazasi bilan ham ishlayman: PostgreSQL’da jadvallar tuzaman va SQL so‘rovlar yozaman. Ishda AI vositalaridan foydalanaman.",
-        "en": "Today I work at Upgrow, my first company. Mostly I build websites, Telegram bots and HR projects. My main direction is frontend, but I also work with databases: I design tables in PostgreSQL and write SQL queries. I use AI tools in my work.",
-        "ru": "Сейчас я работаю в Upgrow, это моя первая компания. Чаще всего делаю сайты, Telegram-ботов и HR-проекты. Основное направление — frontend, но я работаю и с базами данных: проектирую таблицы в PostgreSQL и пишу SQL-запросы. В работе использую AI-инструменты."
+        "uz": "Hozir Upgrow kompaniyasida frontend dasturchi bo‘lib ishlayman. Jamoa bilan birga onlayn do‘kon, HR tizimi va Telegram botlar ustida ishlayman. Asosiy yo‘nalishim frontend, ammo loyihani boshidan oxirigacha tushunishga intilaman: backend bilan ishlay olaman, PostgreSQL’da ma’lumotlar bazasini tuzaman va SQL so‘rovlar yozaman.",
+        "en": "Today I work as a frontend developer at Upgrow. Together with the team I work on an online store, an HR system and Telegram bots. My main direction is frontend, but I aim to understand a project from start to finish: I can work with the backend, design databases in PostgreSQL and write SQL queries.",
+        "ru": "Сейчас я работаю frontend-разработчиком в Upgrow. Вместе с командой работаю над интернет-магазином, HR-системой и Telegram-ботами. Моё основное направление — frontend, но я стремлюсь понимать проект от начала до конца: умею работать с бэкендом, проектирую базы данных в PostgreSQL и пишу SQL-запросы."
+      },
+      {
+        "uz": "Chorva platformasini esa yakka o‘zim noldan qurib chiqdim: reklama sahifasi, mijoz kabineti, super admin paneli, Telegram bot va ma’lumotlar bazasi. Bu loyiha menga katta tizimni rejalashtirish va uni oxirigacha yetkazishni o‘rgatdi.",
+        "en": "I built the Chorva platform on my own from scratch: the landing page, the client cabinet, the super-admin panel, the Telegram bot and the database. This project taught me how to plan a large system and see it through to the end.",
+        "ru": "Платформу Chorva я в одиночку построил с нуля: лендинг, кабинет клиента, панель суперадмина, Telegram-бот и базу данных. Этот проект научил меня планировать большую систему и доводить её до конца."
       }
     ],
-    "philosophy": [],
+    "philosophy": [
+      {
+        "title": {
+          "uz": "Avval tushunaman",
+          "en": "I understand first",
+          "ru": "Сначала разбираюсь"
+        },
+        "text": {
+          "uz": "Ishni boshlashdan oldin mijoz nimani xohlayotganini va bu kim uchun kerakligini aniq tushunib olaman.",
+          "en": "Before I start, I make sure I clearly understand what the client wants and who it is for.",
+          "ru": "Прежде чем начать, я чётко выясняю, чего хочет клиент и для кого это делается."
+        }
+      },
+      {
+        "title": {
+          "uz": "Foydalanuvchi uchun qulay",
+          "en": "Easy for the user",
+          "ru": "Удобно для пользователя"
+        },
+        "text": {
+          "uz": "Interfeys chiroyli bo‘lishi bilan birga, uni birinchi marta ochgan odam ham qiynalmasdan ishlata olishi kerak.",
+          "en": "An interface should look good, and a person opening it for the first time should be able to use it without effort.",
+          "ru": "Интерфейс должен быть красивым, а человек, открывший его впервые, должен пользоваться им без труда."
+        }
+      },
+      {
+        "title": {
+          "uz": "Oxirigacha yetkazaman",
+          "en": "I see it through",
+          "ru": "Довожу до конца"
+        },
+        "text": {
+          "uz": "Boshlagan ishimni tugataman: tekshiraman, xatolarini tuzataman va ishlaydigan holatda topshiraman.",
+          "en": "I finish what I start: I test it, fix the bugs and hand it over in working order.",
+          "ru": "Довожу начатое до конца: проверяю, исправляю ошибки и сдаю в рабочем состоянии."
+        }
+      }
+    ],
     "interests": [
       {
         "uz": "Kitob o‘qish",
@@ -75,14 +117,19 @@
     ],
     "softSkills": [
       {
-        "uz": "Jamoada ishlash",
-        "en": "Teamwork",
-        "ru": "Работа в команде"
+        "uz": "",
+        "en": "",
+        "ru": ""
       },
       {
-        "uz": "Mustaqil o‘rganish",
-        "en": "Self-learning",
-        "ru": "Самообучение"
+        "uz": "",
+        "en": "",
+        "ru": ""
+      },
+      {
+        "uz": "",
+        "en": "",
+        "ru": ""
       }
     ]
   },
@@ -226,25 +273,25 @@
         "ru": "Август 2026 — сейчас"
       },
       "summary": {
-        "uz": "Birinchi ish joyim. Upgrowda har xil loyihalar qilinadi, men ularda jamoa bilan birga ishlayman.",
-        "en": "My first company. Upgrow builds all kinds of projects, and I work on them as part of the team.",
-        "ru": "Моя первая компания. В Upgrow делают самые разные проекты, и я работаю над ними вместе с командой."
+        "uz": "Upgrow turli bizneslar uchun veb-saytlar, Telegram botlar va boshqaruv tizimlarini yaratadi. Bu mening birinchi ish joyim: bu yerda real mijozlar loyihalarida ishlash, jamoa bilan kelishib harakat qilish va vazifani o‘z vaqtida topshirishni o‘rganyapman.",
+        "en": "Upgrow builds websites, Telegram bots and management systems for different businesses. It is my first company: here I am learning to work on real client projects, coordinate with a team and deliver tasks on time.",
+        "ru": "Upgrow создаёт сайты, Telegram-ботов и системы управления для разных бизнесов. Это моя первая компания: здесь я учусь работать над реальными клиентскими проектами, действовать слаженно с командой и сдавать задачи вовремя."
       },
       "responsibilities": [
         {
-          "uz": "dari.uz onlayn do‘koni: admin paneldagi buyurtmalar bilan ishlashdagi xatolarni tuzatdim, panelni telefonga moslashtirdim.",
-          "en": "dari.uz online store: fixed bugs in how the admin panel handles orders and made the panel work on phones.",
-          "ru": "Интернет-магазин dari.uz: исправил ошибки в работе админки с заказами и адаптировал панель под телефоны."
+          "uz": "dari.uz onlayn do‘koni: admin panelda buyurtmalar bilan ishlashdagi xatolarni topib tuzatdim, buyurtmani ro‘yxatdan bir bosishda ochish imkonini qo‘shdim va panelni telefonda ham qulay ishlaydigan qildim.",
+          "en": "dari.uz online store: found and fixed bugs in how the admin panel handles orders, made an order open with a single click from the list, and made the panel comfortable to use on a phone.",
+          "ru": "Интернет-магазин dari.uz: нашёл и исправил ошибки в работе админки с заказами, сделал открытие заказа из списка одним кликом и адаптировал панель для удобной работы с телефона."
         },
         {
-          "uz": "Buyurtma, to‘lov va bildirishnomalar uchun Telegram botlar yarataman.",
-          "en": "Build Telegram bots for orders, payments and notifications.",
-          "ru": "Создаю Telegram-ботов для заказов, оплат и уведомлений."
+          "uz": "Buyurtma qabul qilish, to‘lovlar va bildirishnomalar uchun Telegram botlar yarataman: mijoz uchun sodda, admin uchun qulay.",
+          "en": "Build Telegram bots for orders, payments and notifications: simple for the customer, convenient for the admin.",
+          "ru": "Создаю Telegram-ботов для заказов, оплат и уведомлений: простых для клиента и удобных для администратора."
         },
         {
-          "uz": "HR tizimining interfeysi ustida ishlayman.",
-          "en": "Work on the interface of an HR system.",
-          "ru": "Работаю над интерфейсом HR-системы."
+          "uz": "HR tizimining interfeysi ustida ishlayman: sahifalarni tushunarli va ishlatishga qulay qilaman.",
+          "en": "Work on the interface of an HR system, making its pages clear and easy to use.",
+          "ru": "Работаю над интерфейсом HR-системы: делаю страницы понятными и удобными."
         }
       ],
       "achievements": [],
@@ -273,25 +320,25 @@
       },
       "year": "2026",
       "role": {
-        "uz": "Yakka dasturchi (hammasini o‘zim qildim)",
-        "en": "Solo developer (built all of it)",
-        "ru": "Единственный разработчик (всё сделал сам)"
+        "uz": "Yakka dasturchi: g‘oyadan ishga tushirishgacha hammasini o‘zim qildim",
+        "en": "Solo developer: I did everything from the idea to launch",
+        "ru": "Единственный разработчик: сделал всё сам, от идеи до запуска"
       },
       "description": {
-        "uz": "Chorva fermalarini avtomatlashtirilgan boshqarish: har bir bosh mol, har bir ferma va har bir so‘m bir joyda.",
-        "en": "Automated management for livestock farms: every animal, every farm and every sum in one place.",
-        "ru": "Автоматизированное управление животноводческими фермами: каждая голова скота, каждая ферма и каждый сум в одном месте."
+        "uz": "Chorva fermalarini boshqarish uchun SaaS platforma: har bir bosh mol, har bir ferma va har bir so‘m bir joyda, ferma egasi esa hammasini real vaqtda ko‘rib turadi.",
+        "en": "A SaaS platform for running livestock farms: every animal, every farm and every sum in one place, while the owner sees it all in real time.",
+        "ru": "SaaS-платформа для управления животноводческими фермами: каждое животное, каждая ферма и каждая сумма в одном месте, а владелец видит всё в реальном времени."
       },
       "story": [
         {
-          "uz": "Platforma barcha chorva fermalaringizni boshqarishni osonlashtiradi. Ishchilar ma’lumotni Telegram bot orqali kiritadi, ega esa natijani real vaqtda ko‘radi va hamma narsadan xabardor bo‘lib turadi.",
-          "en": "The platform makes it easier to run all of your livestock farms. Workers enter data through a Telegram bot, and the owner sees the result in real time and always knows what is happening.",
-          "ru": "Платформа упрощает управление всеми вашими животноводческими фермами. Работники вносят данные через Telegram-бота, а владелец видит результат в реальном времени и всегда в курсе дел."
+          "uz": "Ko‘p fermalarda hisob hali ham daftar va xotirada yuritiladi. Chorva platformasi shu muammoni hal qiladi: ishchilar ma’lumotni Telegram bot orqali bir necha soniyada kiritadi, ferma egasi esa natijani kabinetda real vaqtda ko‘radi.",
+          "en": "On many farms records are still kept in notebooks and in people’s heads. The Chorva platform solves this: workers enter data through a Telegram bot in seconds, and the owner sees the result in the cabinet in real time.",
+          "ru": "На многих фермах учёт до сих пор ведут в тетрадях и по памяти. Платформа Chorva решает эту проблему: работники вносят данные через Telegram-бот за несколько секунд, а владелец видит результат в кабинете в реальном времени."
         },
         {
           "uz": "Tizim uch qismdan iborat: reklama sahifasi (landing), mijoz kabineti va super admin paneli. Hammasi bitta manzil ostida ishlaydi.",
-          "en": "It has three parts: a landing page, a client cabinet and a super-admin panel. All of them are served under a single address.",
-          "ru": "Система состоит из трёх частей: лендинг, кабинет клиента и панель суперадмина. Все они работают под одним адресом."
+          "en": "The system has three parts: a landing page, a client cabinet and a super-admin panel. All of them are served under a single address.",
+          "ru": "Система состоит из трёх частей: лендинг, кабинет клиента и панель суперадмина. Всё работает по одному адресу."
         }
       ],
       "features": [
@@ -351,20 +398,25 @@
       },
       "year": "2026",
       "role": {
-        "uz": "Upgrow jamoa loyihasi: admin panel va backenddagi tuzatishlarda qatnashdim",
-        "en": "Upgrow team project: I worked on admin panel and backend fixes",
-        "ru": "Проект команды Upgrow: участвовал в доработках админки и бэкенда"
+        "uz": "Upgrow jamoasi bilan: buyurtmalar admin paneli va backend qismini yaxshilashda ishtirok etdim",
+        "en": "With the Upgrow team: I helped improve the order admin panel and the backend",
+        "ru": "Вместе с командой Upgrow: участвовал в улучшении админки заказов и бэкенда"
       },
       "description": {
-        "uz": "Soatlar, parfyumeriya, gadjetlar va sovg‘alar sotiladigan onlayn do‘kon: katalog, qidiruv, savatcha va SMS orqali kirish.",
-        "en": "An online store for watches, perfume, gadgets and gifts: catalog, search, cart and SMS login.",
-        "ru": "Интернет-магазин часов, парфюмерии, гаджетов и подарков: каталог, поиск, корзина и вход по SMS."
+        "uz": "Rasmiy dilerdan soatlar, parfyumeriya, gadjetlar va sovg‘alar sotiladigan onlayn do‘kon. Xaridor mahsulotni tanlab, bir necha bosishda buyurtma beradi.",
+        "en": "An online store for watches, perfume, gadgets and gifts from an official dealer. Customers pick a product and order in a few clicks.",
+        "ru": "Интернет-магазин часов, парфюмерии, гаджетов и подарков от официального дилера. Покупатель выбирает товар и оформляет заказ в несколько кликов."
       },
       "story": [
         {
-          "uz": "Podari — rasmiy dilerlikdagi soat va sovg‘alar do‘koni. Xaridor saytda mahsulot tanlaydi, buyurtma beradi, xodimlar esa buyurtmani admin panelda kuzatib boradi.",
-          "en": "Podari is an official-dealer shop for watches and gifts. Customers pick products and order on the site, and staff follow each order in the admin panel.",
-          "ru": "Podari — магазин часов и подарков от официального дилера. Покупатель выбирает товар и оформляет заказ на сайте, а сотрудники ведут заказ в админке."
+          "uz": "Podari — rasmiy dilerlikdagi soat va sovg‘alar do‘koni. Xaridor saytda mahsulot tanlaydi va buyurtma beradi, xodimlar esa har bir buyurtmani admin panelda kuzatib boradi.",
+          "en": "Podari is an official-dealer shop for watches and gifts. Customers choose products and order on the site, and staff follow each order in the admin panel.",
+          "ru": "Podari — магазин часов и подарков от официального дилера. Покупатель выбирает товар и оформляет заказ на сайте, а сотрудники ведут каждый заказ в админке."
+        },
+        {
+          "uz": "Mening hissam: admin panelda buyurtma holatini o‘zgartirishdagi xatoni tuzatdim, buyurtmani ro‘yxatdan bir bosishda ochish imkonini qo‘shdim va panelni telefonga moslashtirdim.",
+          "en": "My part: I fixed a bug in changing an order’s status in the admin panel, made orders open with one click from the list and adapted the panel for phones.",
+          "ru": "Мой вклад: исправил ошибку при смене статуса заказа в админке, сделал открытие заказа из списка одним кликом и адаптировал панель под телефоны."
         }
       ],
       "features": [
@@ -406,6 +458,84 @@
       "tone": "#1d3f63"
     },
     {
+      "slug": "orvex",
+      "name": {
+        "uz": "ORVEX",
+        "en": "ORVEX",
+        "ru": "ORVEX"
+      },
+      "type": {
+        "uz": "Telegram bot va Mini App · jarayonda",
+        "en": "Telegram bot & Mini App · in progress",
+        "ru": "Telegram-бот и Mini App · в разработке"
+      },
+      "year": "2026",
+      "role": {
+        "uz": "Yakka dasturchi: g‘oyadan tortib hammasini o‘zim qilyapman",
+        "en": "Solo developer: building everything myself, from the idea up",
+        "ru": "Единственный разработчик: делаю всё сам, начиная с идеи"
+      },
+      "description": {
+        "uz": "O‘yin hisobini to‘ldirish uchun Telegram bot va Mini App. Foydalanuvchi kartaga pul o‘tkazadi, tizim to‘lovni o‘zi topib tasdiqlaydi va balansni bir necha daqiqada to‘ldiradi.",
+        "en": "A Telegram bot and Mini App for game top-ups. The user sends money to a card, the system finds and confirms the payment by itself and tops up the balance within minutes.",
+        "ru": "Telegram-бот и Mini App для пополнения игровых счетов. Пользователь переводит деньги на карту, система сама находит и подтверждает платёж и пополняет баланс за несколько минут."
+      },
+      "story": [
+        {
+          "uz": "Loyiha ustida hozir ham faol ishlayapman. Bot, to‘lovlarni avtomatik tekshirish, Telegram Mini App va admin panel allaqachon tayyor; ishga tushirishdan oldin uni yanada qulay va ishonchli qilmoqdaman.",
+          "en": "I am still actively working on this project. The bot, automatic payment checks, the Telegram Mini App and the admin panel are already done; before launch I am making it even more convenient and reliable.",
+          "ru": "Я до сих пор активно работаю над этим проектом. Бот, автоматическая проверка платежей, Telegram Mini App и админка уже готовы; перед запуском делаю его ещё удобнее и надёжнее."
+        },
+        {
+          "uz": "Muqovadagi rasm botning xabar uslubini ko‘rsatuvchi namuna.",
+          "en": "The cover is an illustration of the bot’s message style.",
+          "ru": "На обложке — пример того, как выглядят сообщения бота."
+        }
+      ],
+      "features": [
+        {
+          "uz": "To‘lov bank xabarlari orqali avtomatik tasdiqlanadi: admin har bir to‘lovni qo‘lda tekshirmaydi.",
+          "en": "Payments are confirmed automatically from bank messages, so the admin does not check each one by hand.",
+          "ru": "Платежи подтверждаются автоматически по сообщениям банка: админу не нужно проверять каждый вручную."
+        },
+        {
+          "uz": "Bot yuborgan bir martalik havola orqali xavfsiz kirish.",
+          "en": "Secure login through a one-time link sent by the bot.",
+          "ru": "Безопасный вход по одноразовой ссылке от бота."
+        },
+        {
+          "uz": "Narx, karta va limitlar admin paneldan boshqariladi.",
+          "en": "Prices, card and limits are managed in the admin panel.",
+          "ru": "Цены, карта и лимиты управляются из админки."
+        },
+        {
+          "uz": "158 ta avtomatik test: har bir o‘zgarishdan keyin tizim o‘zini tekshiradi.",
+          "en": "158 automated tests: the system checks itself after every change.",
+          "ru": "158 автоматических тестов: система проверяет себя после каждого изменения."
+        }
+      ],
+      "tech": [
+        "Django",
+        "Django REST Framework",
+        "PostgreSQL",
+        "Celery",
+        "Redis",
+        "React",
+        "TypeScript",
+        "Vite",
+        "Tailwind CSS",
+        "Telegram Bot"
+      ],
+      "github": "",
+      "live": "",
+      "cover": {
+        "type": "image",
+        "src": "/media/projects/orvex.png",
+        "srcLight": "/media/projects/orvex.png"
+      },
+      "tone": "#3b2a6b"
+    },
+    {
       "slug": "disciplina",
       "name": {
         "uz": "Disciplina",
@@ -419,14 +549,14 @@
       },
       "year": "2026",
       "role": {
-        "uz": "Frontend dasturchi",
-        "en": "Frontend developer",
-        "ru": "Frontend-разработчик"
+        "uz": "Frontend dasturchi (yakka)",
+        "en": "Frontend developer (solo)",
+        "ru": "Frontend-разработчик (один)"
       },
       "description": {
-        "uz": "Kun tartibini rejalashtirish uchun sayt: kunni rejalashtiring, vazifalar ro‘yxatini yuriting va intizomni saqlang.",
-        "en": "A daily routine planner: schedule your day, keep a to-do list and stay disciplined.",
-        "ru": "Сайт для планирования распорядка дня: расписание, список дел и дисциплина."
+        "uz": "O‘qishimning dastlabki davrida yaratgan saytim: kun tartibini rejalashtirish, vazifalar ro‘yxati va ruhlantiruvchi iqtiboslar.",
+        "en": "One of my first websites: a daily planner with a to-do list and motivational quotes.",
+        "ru": "Один из моих первых сайтов: планировщик дня со списком задач и мотивирующими цитатами."
       },
       "story": [
         {
@@ -486,14 +616,14 @@
       },
       "year": "2026",
       "role": {
-        "uz": "Frontend dasturchi",
-        "en": "Frontend developer",
-        "ru": "Frontend-разработчик"
+        "uz": "Frontend dasturchi (yakka)",
+        "en": "Frontend developer (solo)",
+        "ru": "Frontend-разработчик (один)"
       },
       "description": {
-        "uz": "Ramazon oyi uchun qilingan veb-sayt: iftorgacha sanoq, namoz vaqtlari, taqvim, duolar va boshqalar.",
-        "en": "A website made for the month of Ramadan: iftar countdown, prayer times, calendar, duas and more.",
-        "ru": "Сайт, созданный к месяцу Рамадан: отсчёт до ифтара, время намаза, календарь, дуа и другое."
+        "uz": "Ramazon oyi uchun foydali sayt: iftorgacha jonli sanoq, namoz vaqtlari, taqvim, duolar va retseptlar.",
+        "en": "A helpful site for Ramadan: a live countdown to iftar, prayer times, a calendar, duas and recipes.",
+        "ru": "Полезный сайт на Рамадан: живой отсчёт до ифтара, время намаза, календарь, дуа и рецепты."
       },
       "story": [
         {
@@ -554,9 +684,9 @@
       },
       "period": "2025",
       "note": {
-        "uz": "Bir yillik kurs.",
-        "en": "One-year course.",
-        "ru": "Годовой курс."
+        "uz": "Bir yillik kurs. Frontend asoslarini shu yerda o‘rgandim va kursdan keyin ham mustaqil o‘qishda davom etdim.",
+        "en": "A one-year course. I learned the basics of frontend here and kept studying on my own after it ended.",
+        "ru": "Годовой курс. Здесь я освоил основы frontend и после окончания продолжил учиться самостоятельно."
       }
     }
   ],
@@ -564,14 +694,14 @@
   "achievements": [],
   "contact": {
     "heading": {
-      "uz": "Loyiha yoki taklifingiz bormi? *Gaplashamiz.*",
-      "en": "Have a project or an idea? *Let’s talk.*",
-      "ru": "Есть проект или идея? *Давайте обсудим.*"
+      "uz": "Loyihangiz yoki taklifingiz bormi? *Bajonidil gaplashamiz.*",
+      "en": "Have a project or an offer? *I’d be glad to talk.*",
+      "ru": "Есть проект или предложение? *С радостью обсудим.*"
     },
     "message": {
-      "uz": "Nima qurmoqchi ekaningiz haqida bir necha qator yozing. Telegram orqali eng tez javob beraman.",
-      "en": "Send a few lines about what you want to build. Telegram is the fastest way to reach me.",
-      "ru": "Напишите пару строк о том, что вы хотите сделать. Быстрее всего я отвечаю в Telegram."
+      "uz": "Qanday loyiha yaratmoqchi ekaningizni bir necha qatorda yozib qoldiring, albatta javob beraman. Har bir xabarga e’tibor bilan qarayman. Eng tez aloqa Telegram orqali.",
+      "en": "Write a few lines about what you would like to build and I will be sure to reply. I read every message with care. Telegram is the fastest way to reach me.",
+      "ru": "Напишите в нескольких строках, какой проект вы хотите создать, и я обязательно отвечу. К каждому сообщению отношусь внимательно. Быстрее всего со мной связаться в Telegram."
     },
     "email": "olimxoja175@gmail.com",
     "telegram": {
