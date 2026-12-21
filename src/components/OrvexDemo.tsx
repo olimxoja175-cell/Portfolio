@@ -5,7 +5,8 @@ import { animate, AnimatePresence, motion, useInView, useMotionValue, useReduced
 import { useContent } from "@/components/LocaleProvider";
 
 /**
- * Live cover for the ORVEX project: a little Telegram chat that plays itself on a loop —
+ * Live cover for the ORVEX project (still in progress): a build panel with the stages done so far,
+ * and a little Telegram chat that plays itself on a loop —
  * the user pays, the bot "types", confirms the payment and the balance counts up.
  * Sizes use container units (cqw), so it scales with the card.
  */
@@ -24,6 +25,10 @@ const TEXT = {
     shop: "🎮 Do‘konni ochish ↗",
     topup: "👛 Balansni to‘ldirish",
     bot: "bot",
+    ready: "Tayyorlik",
+    stagesDone: "4/5 bosqich tayyor",
+    stages: ["Bot", "To‘lovlar", "Mini App", "Admin panel"],
+    launch: "Ishga tushirish",
   },
   en: {
     badge: "In progress",
@@ -38,6 +43,10 @@ const TEXT = {
     shop: "🎮 Open the shop ↗",
     topup: "👛 Top up balance",
     bot: "bot",
+    ready: "Build progress",
+    stagesDone: "4 of 5 stages done",
+    stages: ["Bot", "Payments", "Mini App", "Admin panel"],
+    launch: "Launch",
   },
   ru: {
     badge: "В разработке",
@@ -52,10 +61,13 @@ const TEXT = {
     shop: "🎮 Открыть магазин ↗",
     topup: "👛 Пополнить баланс",
     bot: "бот",
+    ready: "Готовность",
+    stagesDone: "4 из 5 этапов готовы",
+    stages: ["Бот", "Платежи", "Mini App", "Админка"],
+    launch: "Запуск",
   },
 } as const;
 
-const CHIPS = ["Telegram Bot", "Mini App", "Django", "React", "PostgreSQL"];
 
 /** Steps of one loop and how long each one stays on screen (ms). */
 const STEPS = [700, 1100, 1300, 900, 3200];
@@ -120,23 +132,67 @@ export default function OrvexDemo() {
       {/* Left: name, status, tagline */}
       <div className="absolute top-1/2 left-[6%] w-[50%] -translate-y-1/2">
         <span className="inline-flex items-center gap-[1cqw] rounded-full border border-white/15 bg-white/10 px-[1.6cqw] py-[0.6cqw] text-[1.6cqw] tracking-[0.08em] uppercase">
-          <motion.span
-            className="h-[1.1cqw] w-[1.1cqw] rounded-full bg-[#ffc95c] shadow-[0_0_1.5cqw_#ffc95c]"
-            animate={reduce ? undefined : { opacity: [1, 0.35, 1] }}
-            transition={{ duration: 1.6, repeat: Infinity }}
-          />
+          <span className="relative grid h-[1.2cqw] w-[1.2cqw] place-items-center">
+            {!reduce && (
+              <motion.span
+                className="absolute inset-0 rounded-full border border-[#ffc95c]"
+                animate={{ scale: [1, 2.6], opacity: [0.9, 0] }}
+                transition={{ duration: 1.6, repeat: Infinity, ease: "easeOut" }}
+              />
+            )}
+            <span className="h-full w-full rounded-full bg-[#ffc95c] shadow-[0_0_1.5cqw_#ffc95c]" />
+          </span>
           {t.badge}
         </span>
-        <p className="mt-[2.5cqw] bg-[linear-gradient(90deg,#fff,#b9a7ff_55%,#5fe0f5)] bg-clip-text text-[11cqw] leading-none font-extrabold tracking-[-0.04em] text-transparent">
+        <p className="mt-[2.5cqw] bg-[linear-gradient(90deg,#fff,#b9a7ff_55%,#5fe0f5)] bg-clip-text text-[9.5cqw] leading-none font-extrabold tracking-[-0.04em] text-transparent">
           ORVEX
         </p>
         <p className="mt-[2cqw] text-[2.4cqw] leading-snug text-[#cfc8ff]">{t.tagline}</p>
-        <div className="mt-[2.6cqw] flex flex-wrap gap-[0.9cqw]">
-          {CHIPS.map((chip) => (
-            <span key={chip} className="rounded-[0.8cqw] border border-white/15 bg-white/[0.06] px-[1.2cqw] py-[0.6cqw] text-[1.5cqw]">
-              {chip}
-            </span>
-          ))}
+        {/* Build panel: what is done and what is still being worked on */}
+        <div className="mt-[2.6cqw] rounded-[1.6cqw] border border-white/15 bg-black/25 p-[1.8cqw] backdrop-blur-sm">
+          <div className="flex items-baseline justify-between text-[1.5cqw]">
+            <span className="tracking-[0.08em] text-[#cfc8ff] uppercase">{t.ready}</span>
+            <span className="font-semibold text-[#c6f36a]">{t.stagesDone}</span>
+          </div>
+          <div className="mt-[1cqw] h-[1.3cqw] overflow-hidden rounded-full bg-white/10">
+            <motion.div
+              className="orvex-stripes h-full rounded-full bg-[linear-gradient(90deg,#8b6bff,#5fe0f5,#c6f36a)]"
+              initial={{ width: reduce ? "80%" : "0%" }}
+              whileInView={{ width: "80%" }}
+              viewport={{ once: true }}
+              transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+            />
+          </div>
+          <ul className="mt-[1.4cqw] flex flex-wrap gap-[0.8cqw] text-[1.45cqw]">
+            {t.stages.map((stage, i) => (
+              <motion.li
+                key={stage}
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.4, delay: 0.5 + i * 0.35 }}
+                className="flex items-center gap-[0.6cqw] rounded-full border border-[#c6f36a]/30 bg-[#c6f36a]/10 py-[0.4cqw] pr-[1.1cqw] pl-[0.5cqw]"
+              >
+                <span className="grid h-[1.9cqw] w-[1.9cqw] place-items-center rounded-full bg-[#c6f36a] text-[1.2cqw] font-bold text-[#111310]">✓</span>
+                {stage}
+              </motion.li>
+            ))}
+            <motion.li
+              initial={reduce ? false : { opacity: 0, y: 6 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 0.5 + t.stages.length * 0.35 }}
+              className="flex items-center gap-[0.6cqw] rounded-full border border-dashed border-[#ffc95c]/60 bg-[#ffc95c]/10 py-[0.4cqw] pr-[1.1cqw] pl-[0.5cqw] text-[#ffe2a3]"
+            >
+              <motion.span
+                aria-hidden="true"
+                className="h-[1.9cqw] w-[1.9cqw] rounded-full border-[0.3cqw] border-[#ffc95c] border-t-transparent"
+                animate={reduce ? undefined : { rotate: 360 }}
+                transition={{ duration: 1, repeat: Infinity, ease: "linear" }}
+              />
+              <span className="orvex-shimmer">{t.launch}…</span>
+            </motion.li>
+          </ul>
         </div>
       </div>
 
