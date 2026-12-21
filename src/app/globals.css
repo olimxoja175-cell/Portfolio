@@ -213,3 +213,79 @@ body {
     animation: none;
   }
 }
+
+/* ── Buttons ──────────────────────────────────────────────────────────── */
+
+.btn {
+  transition:
+    transform 0.5s var(--ease-out-expo),
+    box-shadow 0.5s var(--ease-out-expo),
+    color 0.4s var(--ease-out-expo),
+    border-color 0.4s var(--ease-out-expo);
+}
+.btn:hover {
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0) scale(0.97);
+  transition-duration: 0.12s;
+}
+
+/* Primary: a glow underneath and a streak of light that sweeps across */
+.btn-primary {
+  box-shadow: 0 0 0 0 transparent;
+}
+.btn-primary:hover {
+  box-shadow: 0 14px 34px -12px var(--accent);
+}
+.btn-primary::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s var(--ease-out-expo);
+}
+.btn-primary:hover::before {
+  transform: translateX(120%);
+}
+.btn-primary .btn-icon {
+  background: rgb(0 0 0 / 0.12);
+}
+
+/* Ghost: fills with colour from the bottom, the text flips to the background colour */
+.btn-ghost::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--fg);
+  border-radius: inherit;
+  transform: translateY(101%);
+  transition: transform 0.55s var(--ease-out-expo);
+}
+.btn-ghost:hover {
+  color: var(--bg);
+  border-color: var(--fg);
+}
+.btn-ghost:hover::before {
+  transform: translateY(0);
+}
+.btn-ghost .btn-icon {
+  background: var(--line);
+  transition: background-color 0.4s var(--ease-out-expo);
+}
+.btn-ghost:hover .btn-icon {
+  background: rgb(127 127 127 / 0.2);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn,
+  .btn::before {
+    transition: none;
+  }
+  .btn:hover {
+    transform: none;
+  }
+}
