@@ -35,7 +35,6 @@ export default function Hero() {
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const glowY = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 160]);
-  const fade = useTransform(scrollY, [0, 500], [1, reduce ? 1 : 0.35]);
 
   // Headline split into words, keeping which ones carry the accent.
   const words = splitAccent(ui.hero.headline).flatMap((part) =>
@@ -80,7 +79,7 @@ export default function Hero() {
         </motion.svg>
       </div>
 
-      <motion.div style={{ opacity: fade }} className="wrap flex flex-1 flex-col">
+      <div className="wrap flex flex-1 flex-col">
         <motion.div {...rise(0.15)} className="flex flex-wrap items-center gap-3">
           <span className="inline-flex items-center gap-2.5 rounded-full border border-line-strong bg-bg-2/60 py-1.5 pr-4 pl-3 text-[0.8rem] backdrop-blur">
             <span className="relative flex h-2 w-2">
@@ -161,7 +160,7 @@ export default function Hero() {
           </span>
           <span className="eyebrow text-[0.68rem]">{ui.hero.scroll}</span>
         </motion.div>
-      </motion.div>
+      </div>
     </section>
   );
 }
