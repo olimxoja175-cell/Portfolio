@@ -63,6 +63,8 @@ export type Project<S = string> = {
    */
   cover?: { type: "image" | "video"; src: string; /** Shown instead of `src` on light backgrounds. */ srcLight?: string };
   tone: string;
+  /** Listed compactly under "Smaller work" instead of as a big card. */
+  small?: boolean;
   sample?: boolean;
 };
 

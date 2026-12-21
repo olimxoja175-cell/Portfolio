@@ -146,8 +146,39 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
   );
 }
 
+/** Compact row for early, smaller work: name, one line, tech and a link. */
+function SmallProject({ project }: { project: Project }) {
+  const { ui } = useContent();
+  const host = hostname(project.live);
+
+  return (
+    <li className="grid gap-3 border-t border-line py-6 md:grid-cols-12 md:items-baseline md:gap-8">
+      <div className="md:col-span-4">
+        <h4 className="text-[1.2rem] font-semibold tracking-[-0.03em]">{project.name}</h4>
+        <p className="eyebrow mt-1">
+          {project.type}
+          {project.year && ` · ${project.year}`}
+        </p>
+      </div>
+      <p className="text-pretty text-muted md:col-span-5">{project.description}</p>
+      <div className="flex flex-wrap items-center gap-x-4 gap-y-2 md:col-span-3 md:justify-end">
+        <span className="font-mono text-[0.7rem] text-muted">{project.tech.join(" · ")}</span>
+        {project.live && (
+          <ExternalLink href={project.live} className="inline-flex items-center gap-1 text-[0.9rem] text-accent-ink hover:underline">
+            {host || ui.projects.live}
+            <ArrowUpRight size={14} aria-hidden="true" />
+            <span className="sr-only">: {project.name}</span>
+          </ExternalLink>
+        )}
+      </div>
+    </li>
+  );
+}
+
 export default function Projects() {
-  const { projects, ui } = useContent();
+  const { projects: all, ui } = useContent();
+  const projects = all.filter((project) => !project.small);
+  const small = all.filter((project) => project.small);
 
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
@@ -159,6 +190,18 @@ export default function Projects() {
             <ProjectCard key={project.slug} project={project} index={i} featured={i === 0} />
           ))}
         </div>
+
+        {small.length > 0 && (
+          <div className="mt-24">
+            <h3 className="text-[1.5rem] font-semibold tracking-[-0.03em]">{ui.projects.small}</h3>
+            <p className="mt-2 text-muted">{ui.projects.smallText}</p>
+            <ul className="mt-8 border-b border-line">
+              {small.map((project) => (
+                <SmallProject key={project.slug} project={project} />
+              ))}
+            </ul>
+          </div>
+        )}
       </div>
     </section>
   );

@@ -165,12 +165,12 @@ class FeatureInline(RowInline):
 @admin.register(models.Project)
 class ProjectAdmin(admin.ModelAdmin):
     inlines = [ProjectParagraphInline, FeatureInline]
-    list_display = ["preview", "name_uz", "type_uz", "year", "is_published", "order"]
+    list_display = ["preview", "name_uz", "type_uz", "year", "is_published", "is_small", "order"]
     list_display_links = ["preview", "name_uz"]
-    list_editable = ["is_published", "order"]
+    list_editable = ["is_published", "is_small", "order"]
     prepopulated_fields = {"slug": ["name_uz"]}
     fieldsets = [
-        ("Asosiy", {"fields": [row("name"), "slug", row("type"), row("role"), ("year", "order", "is_published")]}),
+        ("Asosiy", {"fields": [row("name"), "slug", row("type"), row("role"), ("year", "order", "is_published", "is_small")]}),
         ("Tavsif", {"fields": [*stack("description"), "tech", ("live", "github")]}),
         ("Muqova", {"fields": [("cover", "cover_light"), "video", "tone"]}),
     ]

@@ -101,6 +101,7 @@ def content(request):
                 "live": project.live,
                 **({"cover": cover(project)} if cover(project) else {}),
                 "tone": project.tone,
+                **({"small": True} if project.is_small else {}),
             }
             for project in Project.objects.filter(is_published=True).prefetch_related("paragraphs", "features")
         ],

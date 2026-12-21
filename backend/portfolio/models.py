@@ -204,6 +204,7 @@ class Result(Ordered):
 class Project(Ordered):
     slug = models.SlugField("Manzil (slug)", unique=True, help_text="Sahifa manzili: /work/<slug>. Faqat lotin harflari, raqam va chiziqcha.")
     is_published = models.BooleanField("Saytda ko‘rinsin", default=True)
+    is_small = models.BooleanField("Kichik ish", default=False, help_text="Belgilansa, loyiha pastdagi «Kichik ishlar» qismida ixcham ko‘rinadi.")
     tr(locals(), "name", "Nomi")
     tr(locals(), "type", "Turi", max_length=80)
     year = models.CharField("Yil", max_length=20, blank=True)

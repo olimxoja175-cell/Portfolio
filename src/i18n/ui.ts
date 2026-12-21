@@ -67,15 +67,21 @@ export const ui = {
     label: t("Projects", "Loyihalar", "Проекты"),
     title: t("Selected *projects.*", "Tanlangan *loyihalar.*", "Избранные *проекты.*"),
     text: t(
-      "Real things I have designed and built: from a SaaS platform to small, useful websites.",
-      "O‘zim yaratgan haqiqiy ishlar: SaaS platformadan tortib kichik, foydali saytlargacha.",
-      "Реальные работы, которые я сделал сам: от SaaS-платформы до небольших полезных сайтов.",
+      "Real projects for real users: a SaaS platform, an online store and Telegram bots.",
+      "Haqiqiy foydalanuvchilar uchun qilingan ishlar: SaaS platforma, onlayn do‘kon va Telegram botlar.",
+      "Реальные проекты для реальных пользователей: SaaS-платформа, интернет-магазин и Telegram-боты.",
     ),
     live: t("Live demo", "Jonli demo", "Демо"),
     code: t("Source", "Kod", "Код"),
     role: t("Role", "Rol", "Роль"),
     year: t("Year", "Yil", "Год"),
     preview: t("Preview of {name}", "{name} ko‘rinishi", "Превью: {name}"),
+    small: t("Smaller work", "Kichik ishlar", "Небольшие работы"),
+    smallText: t(
+      "Early websites from my first year of learning.",
+      "O‘qishning birinchi yilida qilgan dastlabki saytlarim.",
+      "Первые сайты, сделанные в первый год обучения.",
+    ),
   },
 
   experience: {
