@@ -214,7 +214,7 @@ export default function Projects() {
   return (
     <section id="projects" aria-labelledby="projects-title" className="section">
       <div className="wrap">
-        <SectionHeader id="projects-title" index="03" label={ui.projects.label} title={ui.projects.title} text={ui.projects.text} />
+        <SectionHeader id="projects-title" index="04" label={ui.projects.label} title={ui.projects.title} text={ui.projects.text} />
 
         <div className="grid grid-cols-1 gap-x-8 gap-y-20 md:grid-cols-2 md:gap-y-24">
           {projects.map((project, i) => (

@@ -22,6 +22,7 @@ export function buildContent(source: SiteData<L>, locale: Locale): Content {
     fullName: [data.profile.firstName, data.profile.lastName].filter(Boolean).join(" "),
     nav: [
       { label: text.nav.about, href: "#about" },
+      { label: text.nav.workplace, href: "#workplace" },
       { label: text.nav.skills, href: "#skills" },
       { label: text.nav.projects, href: "#projects" },
       { label: text.nav.experience, href: "#experience" },

@@ -12,6 +12,7 @@ export const ui = {
 
   nav: {
     about: t("About", "Men haqimda", "Обо мне"),
+    workplace: t("Workplace", "Ish joyim", "Место работы"),
     skills: t("Skills", "Ko‘nikmalar", "Навыки"),
     projects: t("Projects", "Loyihalar", "Проекты"),
     experience: t("Experience", "Tajriba", "Опыт"),
@@ -82,6 +83,35 @@ export const ui = {
       "O‘qish yilimda yaratgan dastlabki saytlarim. Yo‘lim aynan shulardan boshlangan.",
       "Мои первые сайты, сделанные в год учёбы. Именно с них начался мой путь.",
     ),
+  },
+
+  workplace: {
+    label: t("Where I work", "Ish joyim", "Где я работаю"),
+    title: t("Every day I build with the *Upgrow* team.", "Har kuni *Upgrow* jamoasi bilan ishlayman.", "Каждый день работаю в команде *Upgrow*."),
+    text: t(
+      "The company I work at, what it does, and my part in the team.",
+      "Ishlayotgan kompaniyam, u nima bilan shug‘ullanishi va jamoadagi o‘rnim.",
+      "Компания, в которой я работаю, чем она занимается и моя роль в команде.",
+    ),
+    companyLabel: t("IT outsourcing agency", "IT autsorsing agentligi", "IT-аутсорсинговое агентство"),
+    about: t(
+      "Upgrow is an IT outsourcing agency working in Tashkent, Dubai and Istanbul. It builds websites, mobile apps, ERP and CRM systems and Telegram bots for businesses, from the first idea to launch and support. Being part of this team means working on real client projects every day, side by side with experienced specialists.",
+      "Upgrow — Toshkent, Dubay va Istanbulda faoliyat yuritadigan IT autsorsing agentligi. Kompaniya bizneslar uchun veb-saytlar, mobil ilovalar, ERP va CRM tizimlar hamda Telegram botlar yaratadi: g‘oyadan tortib ishga tushirish va qo‘llab-quvvatlashgacha. Bu jamoada har kuni haqiqiy mijozlar loyihalarida, tajribali mutaxassislar bilan yonma-yon ishlayman.",
+      "Upgrow — IT-аутсорсинговое агентство, работающее в Ташкенте, Дубае и Стамбуле. Компания создаёт для бизнеса сайты, мобильные приложения, ERP и CRM-системы и Telegram-боты: от идеи до запуска и поддержки. В этой команде я каждый день работаю над реальными клиентскими проектами рядом с опытными специалистами.",
+    ),
+    stats: [
+      { value: "40+", label: t("projects delivered", "yakunlangan loyiha", "завершённых проектов") },
+      { value: "15", label: t("specialists on the team", "mutaxassisdan iborat jamoa", "специалистов в команде") },
+      { value: "3", label: t("countries it works in", "davlatda faoliyat", "страны работы") },
+    ],
+    source: t("Company figures, from upgrow.uz", "Kompaniya raqamlari upgrow.uz saytidan olingan", "Данные компании с сайта upgrow.uz"),
+    role: t("Position", "Lavozimim", "Должность"),
+    since: t("Period", "Davr", "Период"),
+    projects: t("My projects there", "Ishtirok etganlarim", "Мои проекты"),
+    projectsValue: t("dari.uz online store, HR system, Telegram bots", "dari.uz onlayn do‘koni, HR tizimi, Telegram botlar", "Интернет-магазин dari.uz, HR-система, Telegram-боты"),
+    myPart: t("My part in the team", "Jamoadagi vazifalarim", "Мои задачи в команде"),
+    visit: t("Visit {site}", "{site} saytiga o‘tish", "Перейти на {site}"),
+    shot: t("Home page of the {name} website", "{name} saytining bosh sahifasi", "Главная страница сайта {name}"),
   },
 
   experience: {

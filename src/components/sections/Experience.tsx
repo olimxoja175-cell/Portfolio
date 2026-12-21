@@ -40,7 +40,7 @@ function useEntries(): Entry[] {
       place: [item.company, item.location].filter(Boolean).join(" · "),
       summary: item.summary,
       lists: [
-        { title: ui.experience.responsibilities, items: item.responsibilities },
+        ...(item.website ? [] : [{ title: ui.experience.responsibilities, items: item.responsibilities }]),
         { title: ui.experience.results, items: item.achievements },
       ],
       tech: item.tech,
@@ -85,7 +85,7 @@ export default function Experience() {
   return (
     <section id="experience" aria-labelledby="experience-title" className="section border-t border-line bg-bg-2">
       <div className="wrap">
-        <SectionHeader id="experience-title" index="04" label={ui.experience.label} title={ui.experience.title} text={ui.experience.text} />
+        <SectionHeader id="experience-title" index="05" label={ui.experience.label} title={ui.experience.title} text={ui.experience.text} />
 
         <ol className="relative md:ml-[calc(25%+0.5rem)]">
           {/* The line grows as the timeline scrolls into view */}

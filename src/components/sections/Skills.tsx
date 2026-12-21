@@ -12,7 +12,7 @@ export default function Skills() {
   return (
     <section id="skills" aria-labelledby="skills-title" className="section border-t border-line bg-bg-2">
       <div className="wrap">
-        <SectionHeader id="skills-title" index="02" label={ui.skills.label} title={ui.skills.title} text={ui.skills.text} />
+        <SectionHeader id="skills-title" index="03" label={ui.skills.label} title={ui.skills.title} text={ui.skills.text} />
 
         <div className="divide-y divide-line border-y border-line">
           {skills.map((category, c) => (
