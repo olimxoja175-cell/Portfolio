@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArrowDown, ArrowUpRight } from "lucide-react";
@@ -10,19 +9,6 @@ import { buttonClass, ButtonIcon, ExternalLink } from "@/components/ui/Button";
 import { Magnetic } from "@/components/ui/Effects";
 import { EASE } from "@/components/ui/Reveal";
 
-/** Time in the developer's own time zone, ticking each minute. Empty until mounted. */
-function useLocalTime(timeZone: string) {
-  const [time, setTime] = useState("");
-  useEffect(() => {
-    const format = () =>
-      setTime(new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone, timeZoneName: "shortOffset" }).format(new Date()));
-    format();
-    const timer = window.setInterval(format, 15_000);
-    return () => window.clearInterval(timer);
-  }, [timeZone]);
-  return time;
-}
-
 const rise = (delay: number) => ({
   initial: { opacity: 0, y: 18 },
   animate: { opacity: 1, y: 0 },
@@ -30,8 +16,7 @@ const rise = (delay: number) => ({
 });
 
 export default function Hero() {
-  const { profile, experience, fullName, ui, locale } = useContent();
-  const time = useLocalTime(profile.timeZone);
+  const { profile, experience, projects, fullName, ui, locale } = useContent();
   const reduce = useReducedMotion();
   const { scrollY } = useScroll();
   const glowY = useTransform(scrollY, [0, 800], [0, reduce ? 0 : 160]);
@@ -44,7 +29,10 @@ export default function Hero() {
 
   const meta = [
     { label: ui.hero.location, value: profile.location },
-    { label: ui.hero.localTime, value: time || "—" },
+    {
+      label: ui.hero.work,
+      value: ui.hero.workValue.replace("{main}", String(projects.filter((p) => !p.small).length)).replace("{small}", String(projects.filter((p) => p.small).length)),
+    },
     ...(current
       ? [
           {
@@ -160,7 +148,7 @@ export default function Hero() {
             {meta.map((item) => (
               <div key={item.label} className="border-t border-line pt-4">
                 <dt className="eyebrow text-[0.68rem]">{item.label}</dt>
-                <dd className="mt-1.5 text-[0.95rem] tabular-nums" suppressHydrationWarning>
+                <dd className="mt-1.5 text-[0.95rem] tabular-nums">
                   {item.value}
                 </dd>
               </div>
