@@ -78,54 +78,6 @@ export function Magnetic({ children, strength = 0.35 }: { children: ReactNode; s
   );
 }
 
-/** Tilts in 3D toward the mouse, with a light sheen that follows it. */
-export function Tilt({ children, max = 7, className = "" }: { children: ReactNode; max?: number; className?: string }) {
-  const fine = useFinePointer();
-  const reduce = useReducedMotion();
-  const px = useMotionValue(0.5);
-  const py = useMotionValue(0.5);
-  const spring = { stiffness: 160, damping: 18, mass: 0.5 };
-  const rotateY = useSpring(useTransform(px, [0, 1], [-max, max]), spring);
-  const rotateX = useSpring(useTransform(py, [0, 1], [max, -max]), spring);
-  const sheenX = useTransform(px, (v) => `${v * 100}%`);
-  const sheenY = useTransform(py, (v) => `${v * 100}%`);
-  const sheen = useMotionTemplate`radial-gradient(420px circle at ${sheenX} ${sheenY}, rgb(255 255 255 / 0.14), transparent 60%)`;
-  const [hover, setHover] = useState(false);
-  const active = fine && !reduce;
-
-  return (
-    <div className={`[perspective:1200px] ${className}`}>
-      <motion.div
-        style={active ? { rotateX, rotateY, transformStyle: "preserve-3d" } : undefined}
-        className="relative"
-        onPointerMove={(event) => {
-          if (!active) return;
-          const box = event.currentTarget.getBoundingClientRect();
-          px.set((event.clientX - box.left) / box.width);
-          py.set((event.clientY - box.top) / box.height);
-        }}
-        onPointerEnter={() => setHover(true)}
-        onPointerLeave={() => {
-          setHover(false);
-          px.set(0.5);
-          py.set(0.5);
-        }}
-      >
-        {children}
-        {active && (
-          <motion.div
-            aria-hidden="true"
-            style={{ background: sheen }}
-            animate={{ opacity: hover ? 1 : 0 }}
-            transition={{ duration: 0.4 }}
-            className="pointer-events-none absolute inset-0 z-10 rounded-2xl mix-blend-soft-light"
-          />
-        )}
-      </motion.div>
-    </div>
-  );
-}
-
 /** An endless band of words that drifts sideways and leans with the scroll. */
 export function Marquee({ items }: { items: string[] }) {
   const reduce = useReducedMotion();

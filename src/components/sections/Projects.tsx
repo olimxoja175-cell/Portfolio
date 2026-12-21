@@ -9,7 +9,7 @@ import { buttonClass, ButtonIcon, ExternalLink } from "@/components/ui/Button";
 import { GithubIcon } from "@/components/ui/icons";
 import { EASE } from "@/components/ui/Reveal";
 import SectionHeader from "@/components/ui/SectionHeader";
-import { Tilt } from "@/components/ui/Effects";
+import OrvexDemo from "@/components/OrvexDemo";
 
 const hostname = (url: string) => {
   try {
@@ -29,7 +29,29 @@ function Preview({ project, featured }: { project: Project; featured: boolean })
   const host = hostname(project.live);
 
   const frame = (
-    <div className="card overflow-hidden rounded-2xl bg-bg-2">
+    <div
+      className="card group/frame relative overflow-hidden rounded-2xl bg-bg-2"
+      onPointerMove={(event) => {
+        const box = event.currentTarget.getBoundingClientRect();
+        event.currentTarget.style.setProperty("--mx", `${event.clientX - box.left}px`);
+        event.currentTarget.style.setProperty("--my", `${event.clientY - box.top}px`);
+      }}
+    >
+      {/* Soft light under the mouse, as on a sheet of glass */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 z-20 opacity-0 transition-opacity duration-300 group-hover/frame:opacity-100"
+        style={{ background: "radial-gradient(340px circle at var(--mx, 50%) var(--my, -60%), rgb(255 255 255 / 0.16), transparent 62%)" }}
+      />
+      {/* "Open" badge that pops in on hover, only when there is somewhere to go */}
+      {project.live && (
+        <span
+          aria-hidden="true"
+          className="pointer-events-none absolute top-14 right-4 z-30 grid h-11 w-11 scale-75 place-items-center rounded-full bg-accent text-on-accent opacity-0 shadow-[0_10px_24px_-8px_rgb(0_0_0/0.6)] transition-[opacity,transform] duration-[400ms] ease-[cubic-bezier(0.2,0.9,0.3,1.4)] group-hover/frame:scale-100 group-hover/frame:opacity-100"
+        >
+          <ArrowUpRight size={20} />
+        </span>
+      )}
       <div className="flex items-center gap-3 border-b border-line px-4 py-2.5">
         <span className="flex gap-1.5" aria-hidden="true">
           <span className="h-2 w-2 rounded-full bg-line-strong" />
@@ -39,7 +61,9 @@ function Preview({ project, featured }: { project: Project; featured: boolean })
         <span className="min-w-0 flex-1 truncate rounded-md bg-bg px-3 py-1 font-mono text-[0.68rem] text-muted">{host || project.name}</span>
       </div>
       <div className={`relative overflow-hidden ${featured ? "aspect-[16/10]" : "aspect-[16/11]"}`}>
-        {cover?.type === "video" ? (
+        {project.slug === "orvex" ? (
+          <OrvexDemo />
+        ) : cover?.type === "video" ? (
           <video src={cover.src} autoPlay muted loop playsInline aria-label={alt} className="h-full w-full object-cover" />
         ) : cover?.type === "image" ? (
           [
@@ -53,7 +77,7 @@ function Preview({ project, featured }: { project: Project; featured: boolean })
               fill
               sizes={sizes}
               unoptimized={image.src.includes("/media/")}
-              className={`object-cover object-top transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover:scale-[1.035] ${image.theme}`}
+              className={`object-cover object-top transition-transform duration-[1.2s] ease-(--ease-out-expo) group-hover/frame:scale-[1.03] ${image.theme}`}
             />
           ))
         ) : (
@@ -94,9 +118,7 @@ function ProjectCard({ project, index, featured }: { project: Project; index: nu
         transition={{ duration: 1.3, ease: EASE }}
         className={featured ? "lg:col-span-7" : ""}
       >
-        <Tilt>
-          <Preview project={project} featured={featured} />
-        </Tilt>
+        <Preview project={project} featured={featured} />
       </motion.div>
 
       <div className={featured ? "lg:col-span-5" : ""}>
